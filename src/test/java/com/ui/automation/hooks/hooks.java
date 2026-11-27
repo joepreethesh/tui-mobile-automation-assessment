@@ -1,6 +1,6 @@
 package com.ui.automation.hooks;
 
-import com.ui.automation.DriverManager.AppiumDriverManager;
+import com.ui.automation.drivermanager.AppiumDriverManager;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;

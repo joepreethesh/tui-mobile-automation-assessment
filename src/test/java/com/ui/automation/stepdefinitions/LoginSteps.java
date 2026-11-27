@@ -1,8 +1,8 @@
 package com.ui.automation.stepdefinitions;
 
-import com.ui.automation.DriverManager.AppiumDriverManager;
-import com.ui.automation.Pages.HomePage;
-import com.ui.automation.Pages.LoginPage;
+import com.ui.automation.drivermanager.AppiumDriverManager;
+import com.ui.automation.pages.HomePage;
+import com.ui.automation.pages.LoginPage;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

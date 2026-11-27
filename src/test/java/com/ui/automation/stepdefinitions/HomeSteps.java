@@ -1,7 +1,7 @@
 package com.ui.automation.stepdefinitions;
 
-import com.ui.automation.DriverManager.AppiumDriverManager;
-import com.ui.automation.Pages.HomePage;
+import com.ui.automation.drivermanager.AppiumDriverManager;
+import com.ui.automation.pages.HomePage;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;

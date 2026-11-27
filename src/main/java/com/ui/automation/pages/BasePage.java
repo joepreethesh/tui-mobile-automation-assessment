@@ -1,6 +1,6 @@
-package com.ui.automation.Pages;
+package com.ui.automation.pages;
 
-import com.ui.automation.DriverManager.AppiumDriverManager;
+import com.ui.automation.drivermanager.AppiumDriverManager;
 import com.ui.automation.utils.ConfigReader;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;

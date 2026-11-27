@@ -1,4 +1,4 @@
-package com.ui.automation.DriverManager;
+package com.ui.automation.drivermanager;
 
 import com.ui.automation.utils.ConfigReader;
 import io.appium.java_client.AppiumDriver;

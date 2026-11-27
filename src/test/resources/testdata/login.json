@@ -2,7 +2,7 @@
   {
     "username": "testuser",
     "password": "Test@12",
-    "date": "10/10/2026",
+    "date": "10/10/1995",
     "expectedScreen": "Products",
     "criteria": [
       "valid username",

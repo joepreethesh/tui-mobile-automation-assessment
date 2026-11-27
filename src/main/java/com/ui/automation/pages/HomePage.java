@@ -1,4 +1,4 @@
-package com.ui.automation.Pages;
+package com.ui.automation.pages;
 
 import com.ui.automation.objects.HomeObjects;
 import io.appium.java_client.AppiumDriver;
