@@ -10,6 +10,7 @@ import io.cucumber.java.en.When;
 import org.testng.Assert;
 
 import java.util.List;
+import java.util.Map;
 
 public class LoginSteps {
     LoginPage loginPage = new LoginPage(AppiumDriverManager.getDriver());
@@ -25,11 +26,12 @@ public class LoginSteps {
         loginPage.clickSignIn();
     }
 
-    @Then("user sees error messages are displayed")
-    public void userSeesErrorMessageAreDisplayedForTextFields() {
-        Assert.assertTrue(loginPage.isUsernameErrorDisplayed(), "Error message is not displayed for Username text field");
-        Assert.assertTrue(loginPage.isPasswordErrorDisplayed(), "Error message is not displayed for Password text field");
-        Assert.assertTrue(loginPage.isDateOfBirthErrorDisplayed(), "Error message is not displayed for Date Of Birth text field");
+    @Then("user sees the following error messages")
+    public void verifyErrorMessages(DataTable dataTable) {
+        Map<String, String> expectedErrors = dataTable.asMap(String.class, String.class);
+        Assert.assertEquals(loginPage.getUsernameErrorMessage(), expectedErrors.get("Username"), "Username error message mismatch");
+        Assert.assertEquals(loginPage.getPasswordErrorMessage(), expectedErrors.get("Password"), "Password error message mismatch");
+        Assert.assertEquals(loginPage.getDateOfBirthErrorMessage(), expectedErrors.get("Date of birth"), "Date of birth error message mismatch");
     }
 
     @Then("user verifies the following UI elements are displayed")

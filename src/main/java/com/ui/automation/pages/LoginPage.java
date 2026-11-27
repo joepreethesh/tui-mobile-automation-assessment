@@ -1,72 +1,98 @@
 package com.ui.automation.pages;
 
-import com.ui.automation.objects.LoginObjects;
 import io.appium.java_client.AppiumDriver;
-import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
+import io.appium.java_client.pagefactory.AndroidFindBy;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class LoginPage extends BasePage{
-    private final LoginObjects objects;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"username_input_field\")")
+    private WebElement usernameField;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"password_input_field\")")
+    private WebElement passwordField;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"date_of_birth_field\")")
+    private WebElement dateOfBirthField;
+
+    @AndroidFindBy(accessibility =  "Calendar")
+    private WebElement calendarIcon;
+
+    @AndroidFindBy(accessibility = "Switch to text input mode")
+    private WebElement editButton;
+
+    @AndroidFindBy(xpath = "//*[@resource-id='date_of_birth_dialog']//android.widget.EditText")
+    private WebElement dateInputField;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"date_of_birth_dialog_confirm_button\")")
+    private WebElement confirmButton;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"login_form_submit_button\")")
+    private WebElement submitButton;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"username_input_field_error\")")
+    private WebElement userNameTextFieldError;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"password_input_field_error\")")
+    private WebElement passwordTextFieldError;
+
+    @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"date_of_birth_field_error\")")
+    private WebElement dateOfBirthTextFieldError;
+
+    @AndroidFindBy(accessibility = "Show password")
+    private WebElement eyeButton;
 
     public LoginPage(AppiumDriver driver) {
         super(driver);
-        objects = new LoginObjects(driver);
+        PageFactory.initElements(new AppiumFieldDecorator(driver), this);
     }
 
     public boolean isLoginScreenDisplayed() {
-        return visible(objects.usernameField);
+        return visible(usernameField);
     }
 
     public boolean isUsernameErrorDisplayed() {
-        return visible(objects.userNameTextFieldError);
+        return visible(userNameTextFieldError);
     }
 
     public boolean isPasswordErrorDisplayed() {
-        return visible(objects.passwordTextFieldError);
+        return visible(passwordTextFieldError);
     }
 
     public boolean isDateOfBirthErrorDisplayed() {
-        return visible(objects.dateOfBirthTextFieldError);
+        return visible(dateOfBirthTextFieldError);
     }
 
     public void enterUsername(String value) {
-        visible(objects.usernameField);
-        click(objects.usernameField);
-        type(objects.usernameField, value);
+        type(usernameField, value);
     }
 
     public void enterPassword(String value) {
-        visible(objects.passwordField);
-        click(objects.passwordField);
-        type(objects.passwordField, value);
+        type(passwordField, value);
     }
 
     public void clickCalendarIcon() {
-        visible(objects.calendarIcon);
-        click(objects.calendarIcon);
+        click(calendarIcon);
     }
 
     public void clickEditButton() {
-        visible(objects.editButton);
-        click(objects.editButton);
+        click(editButton);
     }
 
     public void enterDate(String value) {
-        visible(objects.dateTextField);
-        click(objects.dateTextField);
         String date = value.replace("/", "");
-        type(objects.enterDateInTheField, date);
-        waitForSeconds(3);
+        type(dateInputField, date);
+        wait.until(ExpectedConditions.elementToBeClickable(confirmButton));
     }
 
     public void clickConfirmButton() {
-        visible(objects.confirmButton);
-        wait.until(ExpectedConditions.elementToBeClickable(objects.confirmButton));
-        click(objects.confirmButton);
+        click(confirmButton);
     }
 
-    public void enterDateOfBirth(String value) throws InterruptedException {
+    public void enterDateOfBirth(String value) {
         clickCalendarIcon();
         clickEditButton();
         enterDate(value);
@@ -74,37 +100,45 @@ public class LoginPage extends BasePage{
     }
 
     public void clickSignIn() {
-        click(objects.submitButton);
+        click(submitButton);
     }
 
     public boolean isElementDisplayed(String elementName) {
         WebElement element;
         switch (elementName.trim().toLowerCase()) {
             case "username text field":
-                element = objects.usernameField;
+                element = usernameField;
                 break;
             case "password text field":
-                element = objects.passwordField;
+                element = passwordField;
                 break;
             case "date of birth text field":
-                element = objects.dateOfBirthField;
+                element = dateOfBirthField;
                 break;
             case "eye button":
-                element = objects.eyeButton;
+                element = eyeButton;
                 break;
             case "calendar icon":
-                element = objects.calendarIcon;
+                element = calendarIcon;
                 break;
             case "submit button":
-                element = objects.submitButton;
+                element = submitButton;
                 break;
             default:
                 throw new IllegalArgumentException("Unknown UI element: " + elementName);
         }
-        try {
-            return wait.until(ExpectedConditions.visibilityOf(element)).isDisplayed();
-        } catch (TimeoutException e) {
-            return false;
-        }
+        return visible(element);
+    }
+
+    public String getUsernameErrorMessage() {
+        return getText(userNameTextFieldError);
+    }
+
+    public String getPasswordErrorMessage() {
+        return getText(passwordTextFieldError);
+    }
+
+    public String getDateOfBirthErrorMessage() {
+        return getText(dateOfBirthTextFieldError);
     }
 }

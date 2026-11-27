@@ -14,7 +14,10 @@ Feature: Login functionality
   Scenario: Verify validation error when submitting empty login fields
     Given the app is launched
     When user clicks Submit button
-    Then user sees error messages are displayed
+    Then user sees the following error messages
+      | Username      | Required |
+      | Password      | Required |
+      | Date of birth | Required |
 
   @ui @login
   Scenario: Verify the UI elements in the Login screen

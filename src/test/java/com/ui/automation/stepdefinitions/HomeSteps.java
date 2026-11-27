@@ -10,15 +10,15 @@ import org.testng.Assert;
 import java.util.List;
 
 public class HomeSteps {
-    HomePage homePage = new HomePage(AppiumDriverManager.getDriver());
+    private final HomePage homePage = new HomePage(AppiumDriverManager.getDriver());
 
     @Then("user verifies content is seen under the following tabs")
     public void verifyHomeTabs(DataTable dataTable) {
         List<String> tabs = dataTable.asList(String.class);
         for (String tab : tabs) {
             homePage.selectTab(tab);
+            Assert.assertTrue(homePage.isTabSelected(tab), "Tab is not selected: " + tab);
             Assert.assertTrue(homePage.isContentDisplayed(), "Content is not displayed under: " + tab);
-            System.out.println("Validated tab: " + tab);
         }
     }
 
