@@ -10,7 +10,12 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 public class HomePage extends BasePage{
+
+    private static final Logger LOGGER = LogManager.getLogger(HomePage.class);
 
     @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"search_result_screen_root\")")
     private WebElement homeScreenRoot;
@@ -34,13 +39,19 @@ public class HomePage extends BasePage{
     }
 
     public boolean isHomeScreenDisplayed() {
-        return visible(homeScreenRoot) && visible(allTab) && visible(hotelsTab) && visible(holidaysTab);
+        LOGGER.info("Verifying Home screen");
+        boolean displayed = visible(homeScreenRoot) && visible(allTab) && visible(hotelsTab) && visible(holidaysTab);
+        LOGGER.debug("Home screen displayed: {}", displayed);
+        return displayed;
     }
 
     public void selectTab(String tabName) {
+        LOGGER.info("Selecting {} tab", tabName);
         WebElement tab = getTabElement(tabName);
         if (!tab.isSelected()) {
             click(tab);
+        } else {
+            LOGGER.debug("{} tab is already selected", tabName);
         }
     }
 
@@ -58,10 +69,13 @@ public class HomePage extends BasePage{
     }
 
     public boolean isContentDisplayed() {
+        LOGGER.debug("Checking content card visibility");
         try {
             wait.until(ExpectedConditions.visibilityOfAllElements(contentCards));
+            LOGGER.debug("Content cards are visible");
             return true;
         } catch (TimeoutException e) {
+            LOGGER.debug("Content cards are not visible within the configured timeout");
             return false;
         }
     }
@@ -71,10 +85,14 @@ public class HomePage extends BasePage{
     }
 
     public boolean isTabSelected(String tabName) {
+        LOGGER.debug("Verifying whether {} tab is selected", tabName);
         WebElement tab = getTabElement(tabName);
         try {
-            return wait.until(ExpectedConditions.elementToBeSelected(tab));
+            boolean selected = wait.until(ExpectedConditions.elementToBeSelected(tab));
+            LOGGER.debug("{} tab selected: {}", tabName, selected);
+            return selected;
         } catch (TimeoutException e) {
+            LOGGER.debug("{} tab was not selected within the configured timeout", tabName);
             return false;
         }
     }

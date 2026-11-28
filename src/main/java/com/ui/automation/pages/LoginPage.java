@@ -7,7 +7,12 @@ import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 public class LoginPage extends BasePage{
+
+    private static final Logger LOGGER = LogManager.getLogger(LoginPage.class);
 
     @AndroidFindBy(uiAutomator = "new UiSelector().resourceId(\"username_input_field\")")
     private WebElement usernameField;
@@ -51,65 +56,72 @@ public class LoginPage extends BasePage{
     }
 
     public boolean isLoginScreenDisplayed() {
-        return visible(usernameField);
-    }
-
-    public boolean isUsernameErrorDisplayed() {
-        return visible(userNameTextFieldError);
-    }
-
-    public boolean isPasswordErrorDisplayed() {
-        return visible(passwordTextFieldError);
-    }
-
-    public boolean isDateOfBirthErrorDisplayed() {
-        return visible(dateOfBirthTextFieldError);
+        LOGGER.info("Verifying Login screen");
+        boolean displayed = visible(usernameField);
+        LOGGER.debug("Login screen displayed: {}", displayed);
+        return displayed;
     }
 
     public void enterUsername(String value) {
+        LOGGER.info("Entering username");
         type(usernameField, value);
     }
 
     public void enterPassword(String value) {
+        LOGGER.info("Entering password");
         type(passwordField, value);
     }
 
     public void clickCalendarIcon() {
+        LOGGER.debug("Opening date picker");
         click(calendarIcon);
     }
 
     public void clickEditButton() {
+        LOGGER.debug("Switching to date text input mode");
         click(editButton);
     }
 
     public void enterLoginDetails(String username, String password, String date){
+        LOGGER.info("Entering login details");
         if (!username.isEmpty()) {
             enterUsername(username);
+        }else {
+            LOGGER.debug("Username is empty. Skipping username entry");
         }
         if (!password.isEmpty()) {
             enterPassword(password);
+        }else {
+            LOGGER.debug("Password is empty. Skipping password entry");
         }
         if (!date.isEmpty()) {
             enterDateOfBirth(date);
+        }else {
+            LOGGER.debug("Date of birth is empty. Skipping date entry");
         }
     }
 
     public void login(String username, String password, String date) {
+        LOGGER.info("Performing login operation");
         enterLoginDetails(username, password, date);
         clickSignIn();
     }
 
     public void enterDate(String value) {
+        LOGGER.debug("Entering date into date input field");
         String date = value.replace("/", "");
         type(dateInputField, date);
+        LOGGER.debug("Waiting for date confirmation button to be clickable");
         wait.until(ExpectedConditions.elementToBeClickable(confirmButton));
     }
 
     public void clickConfirmButton() {
+        LOGGER.debug("Confirming date selection");
         click(confirmButton);
     }
 
     public void enterDateOfBirth(String value) {
+        LOGGER.info("Entering date of birth");
         clickCalendarIcon();
         clickEditButton();
         enterDate(value);
@@ -117,10 +129,12 @@ public class LoginPage extends BasePage{
     }
 
     public void clickSignIn() {
+        LOGGER.info("Clicking Submit button");
         click(submitButton);
     }
 
     public boolean isElementDisplayed(String elementName) {
+        LOGGER.debug("Checking visibility of UI element: {}", elementName);
         WebElement element;
         switch (elementName.trim().toLowerCase()) {
             case "username text field":
@@ -144,18 +158,23 @@ public class LoginPage extends BasePage{
             default:
                 throw new IllegalArgumentException("Unknown UI element: " + elementName);
         }
-        return visible(element);
+        boolean displayed = visible(element);
+        LOGGER.debug("UI element '{}' displayed: {}", elementName, displayed);
+        return displayed;
     }
 
     public String getUsernameErrorMessage() {
+        LOGGER.debug("Retrieving username validation message");
         return getText(userNameTextFieldError);
     }
 
     public String getPasswordErrorMessage() {
+        LOGGER.debug("Retrieving password validation message");
         return getText(passwordTextFieldError);
     }
 
     public String getDateOfBirthErrorMessage() {
+        LOGGER.debug("Retrieving date of birth validation message");
         return getText(dateOfBirthTextFieldError);
     }
 }
