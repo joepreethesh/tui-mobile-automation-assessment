@@ -1,10 +1,10 @@
 {
   "criteria": [
     "valid username",
-    "invalid username",
+    "empty username",
     "valid password",
-    "invalid password",
+    "empty password",
     "valid date",
-    "invalid date"
+    "empty date"
   ]
 }

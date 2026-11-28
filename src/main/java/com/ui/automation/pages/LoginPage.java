@@ -82,6 +82,23 @@ public class LoginPage extends BasePage{
         click(editButton);
     }
 
+    public void enterLoginDetails(String username, String password, String date){
+        if (!username.isEmpty()) {
+            enterUsername(username);
+        }
+        if (!password.isEmpty()) {
+            enterPassword(password);
+        }
+        if (!date.isEmpty()) {
+            enterDateOfBirth(date);
+        }
+    }
+
+    public void login(String username, String password, String date) {
+        enterLoginDetails(username, password, date);
+        clickSignIn();
+    }
+
     public void enterDate(String value) {
         String date = value.replace("/", "");
         type(dateInputField, date);

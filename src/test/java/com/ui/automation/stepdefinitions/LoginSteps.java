@@ -1,6 +1,7 @@
 package com.ui.automation.stepdefinitions;
 
 import com.ui.automation.drivermanager.AppiumDriverManager;
+import com.ui.automation.context.ScenarioContext;
 import com.ui.automation.pages.HomePage;
 import com.ui.automation.pages.LoginPage;
 import io.cucumber.datatable.DataTable;
@@ -10,11 +11,28 @@ import io.cucumber.java.en.When;
 import org.testng.Assert;
 
 import java.util.List;
-import java.util.Map;
 
 public class LoginSteps {
     LoginPage loginPage = new LoginPage(AppiumDriverManager.getDriver());
     HomePage homePage = new HomePage(AppiumDriverManager.getDriver());
+    private final ScenarioContext context;
+
+    public LoginSteps(ScenarioContext context) {
+        this.context = context;
+    }
+
+    @When("user enters login details")
+    public void userEntersLoginDetails() {
+        loginPage.enterLoginDetails(context.getValue("username"), context.getValue("password"),
+                context.getValue("date"));
+    }
+
+    @Given("user logs in with the loaded credentials")
+    public void userLogsInWithLoadedCredentials() {
+        loginPage.login(context.getValue("username"), context.getValue("password"),
+                context.getValue("date"));
+        verifyExpectedScreen();
+    }
 
     @Given("the app is launched")
     public void appIsLaunched() {
@@ -26,12 +44,28 @@ public class LoginSteps {
         loginPage.clickSignIn();
     }
 
-    @Then("user sees the following error messages")
-    public void verifyErrorMessages(DataTable dataTable) {
-        Map<String, String> expectedErrors = dataTable.asMap(String.class, String.class);
-        Assert.assertEquals(loginPage.getUsernameErrorMessage(), expectedErrors.get("Username"), "Username error message mismatch");
-        Assert.assertEquals(loginPage.getPasswordErrorMessage(), expectedErrors.get("Password"), "Password error message mismatch");
-        Assert.assertEquals(loginPage.getDateOfBirthErrorMessage(), expectedErrors.get("Date of birth"), "Date of birth error message mismatch");
+    @Then("user sees the expected error messages")
+    public void verifyErrorMessages() {
+        Assert.assertEquals(loginPage.getUsernameErrorMessage(), context.getValue("expectedUsernameError"),
+                "Username error message mismatch");
+        Assert.assertEquals(loginPage.getPasswordErrorMessage(), context.getValue("expectedPasswordError"),
+                "Password error message mismatch");
+        Assert.assertEquals(loginPage.getDateOfBirthErrorMessage(), context.getValue("expectedDateOfBirthError"),
+                "Date of birth error message mismatch");
+    }
+
+    @Then("user sees the expected screen")
+    public void verifyExpectedScreen() {
+        String expectedScreen = context.getValue("expectedScreen");
+        switch (expectedScreen.trim().toLowerCase()) {
+            case "home":
+                Assert.assertTrue(homePage.isHomeScreenDisplayed(), "Expected Home screen is not displayed");
+                break;
+            case "login":
+                Assert.assertTrue(loginPage.isLoginScreenDisplayed(), "Expected Login screen is not displayed");
+                break;
+            default: throw new IllegalArgumentException("Unsupported expected screen: " + expectedScreen);
+        }
     }
 
     @Then("user verifies the following UI elements are displayed")

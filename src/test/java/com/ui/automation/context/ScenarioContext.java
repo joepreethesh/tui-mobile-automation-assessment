@@ -17,8 +17,13 @@ public class ScenarioContext {
 
     public String getValue(String field) {
         JsonNode value = getTestData().get(field);
-        if (value == null || value.isNull() || value.asText().isBlank())
-            throw new IllegalArgumentException("Missing or blank test data field: " + field);
+        if (value == null || value.isNull() || !value.isTextual()) {
+            throw new IllegalArgumentException("Missing or invalid test data field: " + field);
+        }
         return value.asText();
+    }
+
+    public void clear() {
+        testData = null;
     }
 }

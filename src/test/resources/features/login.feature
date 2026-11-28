@@ -3,21 +3,25 @@ Feature: Login functionality
   @smoke @login
   Scenario: Verify Home screen is displayed on logging in with valid credentials
     Given the app is launched
-    And user is in "Login" screen
+    And user loads "login" test data
       | valid username |
       | valid password |
       | valid date     |
-    When user clicks Submit button
-    Then user sees Home screen
+    When user enters login details
+    And user clicks Submit button
+    Then user sees the expected screen
 
   @smoke @login
   Scenario: Verify validation error when submitting empty login fields
     Given the app is launched
-    When user clicks Submit button
-    Then user sees the following error messages
-      | Username      | Required |
-      | Password      | Required |
-      | Date of birth | Required |
+    And user loads "login" test data
+      | empty username |
+      | empty password |
+      | empty date     |
+    When user enters login details
+    And user clicks Submit button
+    Then user sees the expected error messages
+    And user sees the expected screen
 
   @ui @login
   Scenario: Verify the UI elements in the Login screen

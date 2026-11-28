@@ -3,11 +3,25 @@
     "username": "testuser",
     "password": "Test@12",
     "date": "10/10/1995",
-    "expectedScreen": "Products",
+    "expectedScreen": "Home",
     "criteria": [
       "valid username",
       "valid password",
       "valid date"
+    ]
+  },
+  {
+    "username": "",
+    "password": "",
+    "date": "",
+    "expectedScreen": "Login",
+    "expectedUsernameError": "Required",
+    "expectedPasswordError": "Required",
+    "expectedDateOfBirthError": "Required",
+    "criteria": [
+      "empty username",
+      "empty password",
+      "empty date"
     ]
   }
 ]
