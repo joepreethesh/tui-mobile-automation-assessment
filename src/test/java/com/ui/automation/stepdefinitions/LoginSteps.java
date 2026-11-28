@@ -12,7 +12,13 @@ import org.testng.Assert;
 
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 public class LoginSteps {
+
+    private static final Logger LOGGER = LogManager.getLogger(LoginSteps.class);
+
     LoginPage loginPage = new LoginPage(AppiumDriverManager.getDriver());
     HomePage homePage = new HomePage(AppiumDriverManager.getDriver());
     private final ScenarioContext context;
@@ -37,6 +43,7 @@ public class LoginSteps {
     @Given("the app is launched")
     public void appIsLaunched() {
         Assert.assertTrue(loginPage.isLoginScreenDisplayed(), "Login screen is not displayed");
+        LOGGER.info("Application launched and Login screen verified successfully");
     }
 
     @When("user clicks Submit button")
@@ -46,17 +53,26 @@ public class LoginSteps {
 
     @Then("user sees the expected error messages")
     public void verifyErrorMessages() {
+        LOGGER.info("Verifying expected login validation messages");
         Assert.assertEquals(loginPage.getUsernameErrorMessage(), context.getValue("expectedUsernameError"),
                 "Username error message mismatch");
+        LOGGER.info("Username error message verified successfully");
+
         Assert.assertEquals(loginPage.getPasswordErrorMessage(), context.getValue("expectedPasswordError"),
                 "Password error message mismatch");
+        LOGGER.info("Password error message verified successfully");
+
         Assert.assertEquals(loginPage.getDateOfBirthErrorMessage(), context.getValue("expectedDateOfBirthError"),
                 "Date of birth error message mismatch");
+        LOGGER.info("Date of birth error message verified successfully");
+
+        LOGGER.info("All expected login validation messages verified successfully");
     }
 
     @Then("user sees the expected screen")
     public void verifyExpectedScreen() {
         String expectedScreen = context.getValue("expectedScreen");
+        LOGGER.info("Verifying expected screen: {}", expectedScreen);
         switch (expectedScreen.trim().toLowerCase()) {
             case "home":
                 Assert.assertTrue(homePage.isHomeScreenDisplayed(), "Expected Home screen is not displayed");
@@ -66,14 +82,17 @@ public class LoginSteps {
                 break;
             default: throw new IllegalArgumentException("Unsupported expected screen: " + expectedScreen);
         }
+        LOGGER.info("Expected {} screen verified successfully", expectedScreen);
     }
 
     @Then("user verifies the following UI elements are displayed")
     public void verifyLoginUIElements(DataTable table) {
         List<String> elements = table.asList(String.class);
+        LOGGER.info("Verifying Login screen UI elements: {}", elements);
         for (String element : elements) {
             Assert.assertTrue(loginPage.isElementDisplayed(element), "UI element is not displayed: " + element);
-            System.out.println("Verified UI element: " + element);
+            LOGGER.info("Verified UI element: {}", element);
         }
+        LOGGER.info("All specified Login screen UI elements verified successfully");
     }
 }

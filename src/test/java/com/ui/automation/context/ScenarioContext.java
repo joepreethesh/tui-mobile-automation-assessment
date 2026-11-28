@@ -1,13 +1,17 @@
 package com.ui.automation.context;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class ScenarioContext {
 
+    private static final Logger LOGGER = LogManager.getLogger(ScenarioContext.class);
     private JsonNode testData;
 
     public void setTestData(JsonNode data) {
         this.testData = data;
+        LOGGER.debug("Test data stored in scenario context");
     }
 
     public JsonNode getTestData() {
@@ -25,5 +29,6 @@ public class ScenarioContext {
 
     public void clear() {
         testData = null;
+        LOGGER.debug("Scenario context cleared");
     }
 }
