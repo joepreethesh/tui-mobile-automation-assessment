@@ -5,7 +5,7 @@ import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
         features = "src/test/resources/features",
-        glue = {"com.ui.automation.stepdefinitions", "com.ui.automation.Hooks"},
+        glue = {"com.ui.automation.stepdefinitions", "com.ui.automation.hooks"},
         plugin = {
                 "pretty",
                 "html:target/cucumber-reports/cucumber.html",

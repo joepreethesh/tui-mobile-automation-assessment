@@ -5,9 +5,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;
 import java.util.*;
-import java.util.stream.Collectors;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class TestDataReader {
+    private static final Logger LOGGER = LogManager.getLogger(TestDataReader.class);
+
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
     public static JsonNode load(String source, List<String> criteria) {
@@ -18,7 +22,9 @@ public class TestDataReader {
 
         String path = "testdata/" + source + ".json";
         Set<String> requested = normalize(criteria);
+        LOGGER.debug("Requested criteria: {}", requested);
         CriteriaValidator.validate(requested);
+        LOGGER.debug("Reading test data file: {}", path);
         try (InputStream in = TestDataReader.class.getClassLoader().getResourceAsStream(path)) {
             if (in == null) throw new IllegalStateException("Missing data file: " + path);
             JsonNode records = MAPPER.readTree(in);
@@ -37,8 +43,10 @@ public class TestDataReader {
                     matches.add(record);
                 }
             }
+            LOGGER.debug("Number of matching records: {}", matches.size());
             if (matches.size() != 1)
                 throw new IllegalStateException("Expected exactly one record for " + source + " criteria " + requested + ", found " + matches.size());
+            LOGGER.debug("Test data record selected successfully");
             return matches.get(0).deepCopy();
         } catch (java.io.IOException e) {
             throw new IllegalStateException("Unable to read " + path, e);
