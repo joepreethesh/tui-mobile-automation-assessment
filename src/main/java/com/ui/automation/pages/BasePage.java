@@ -13,7 +13,12 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 public class BasePage {
+
+    private static final Logger LOGGER = LogManager.getLogger(BasePage.class);
     protected final WebDriverWait wait;
 
     protected BasePage(AppiumDriver driver) {
@@ -21,46 +26,47 @@ public class BasePage {
     }
 
     protected void type(WebElement element, String value) {
-        /*wait.until(ExpectedConditions.visibilityOf(element));
-        ((JavascriptExecutor) AppiumDriverManager.getDriver()).executeScript(
-                "mobile: type", Map.of("text", value));*/
-
+        LOGGER.debug("Entering text into element");
         click(element);
+
+        LOGGER.debug("Waiting for element to receive focus");
         wait.until(ExpectedConditions.attributeToBe(element, "focused", "true"));
         ((JavascriptExecutor) AppiumDriverManager.getDriver()).executeScript(
                 "mobile: type", Map.of("text", value));
+
+        LOGGER.debug("Text entered successfully");
     }
 
     protected void click(WebElement element) {
+        LOGGER.debug("Waiting for element to be clickable");
         wait.until(ExpectedConditions.elementToBeClickable(element)).click();
+        LOGGER.debug("Element clicked successfully");
     }
 
     protected boolean visible(WebElement element) {
+        LOGGER.debug("Checking element visibility");
         try {
             wait.until(ExpectedConditions.visibilityOf(element));
+            LOGGER.debug("Element is visible");
             return true;
         } catch (TimeoutException e) {
+            LOGGER.debug("Element is not visible within the configured timeout");
             return false;
         }
     }
 
-
     protected void backgroundApp(int seconds) {
+        LOGGER.info("Sending application to background for {} seconds", seconds);
         AndroidDriver driver = (AndroidDriver) AppiumDriverManager.getDriver();
         driver.runAppInBackground(Duration.ofSeconds(seconds));
-    }
-
-    protected void waitForSeconds(int seconds) {
-        try {
-            Thread.sleep(seconds * 1000L);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException("Wait interrupted", e);
-        }
+        LOGGER.info("Application resumed from background");
     }
 
     protected String getText(WebElement element) {
-        return wait.until(ExpectedConditions.visibilityOf(element)).getText();
+        LOGGER.debug("Retrieving text from element");
+        String text =  wait.until(ExpectedConditions.visibilityOf(element)).getText();
+        LOGGER.debug("Element text retrieved successfully");
+        return text;
     }
 }
 
