@@ -43,7 +43,7 @@ pipeline {
         string(
             name: 'DEVICE_UDID',
             defaultValue: '',
-            description: 'Device UDID for single-device execution'
+            description: 'Optional device UDID for single-device execution'
         )
 
         string(
@@ -105,20 +105,22 @@ pipeline {
                         error('Invalid Cucumber tag expression')
                     }
 
-                    if (params.EXECUTION_TARGET == 'local' &&
-                            params.PLATFORM == 'Android' &&
-                            params.PARALLEL_ENABLED &&
-                            !params.DEVICE_UDIDS.trim()) {
-                        error('Device UDIDs are required for parallel execution')
-                    }
+                    if (params.PARALLEL_ENABLED) {
 
-                    if (params.EXECUTION_TARGET == 'local' &&
-                            params.PLATFORM == 'iOS') {
-                        error('Local iOS execution requires a macOS agent')
-                    }
+                        if (params.EXECUTION_TARGET != 'local' ||
+                                params.PLATFORM != 'Android') {
+                            error('Parallel device allocation is currently supported only for local Android execution')
+                        }
 
-                    if (params.EXECUTION_TARGET == 'cloud') {
-                        error('Cloud execution environment is not configured')
+                        if (!params.DEVICE_UDIDS.trim()) {
+                            error('Device UDIDs are required for parallel execution')
+                        }
+
+                        def devices = params.DEVICE_UDIDS.split(',', -1)
+
+                        if (params.THREAD_COUNT.toInteger() > devices.length) {
+                            error('Thread count cannot exceed the number of configured devices')
+                        }
                     }
 
                     echo 'Build parameter validation completed successfully'
@@ -126,64 +128,92 @@ pipeline {
             }
         }
 
-       stage('Environment Validation') {
-           steps {
-               bat 'java -version'
-               bat 'mvn -version'
-               bat 'git --version'
+        stage('Environment Validation') {
+            when {
+                expression {
+                    params.EXECUTION_TARGET == 'local'
+                }
+            }
 
-               script {
-                   if (params.EXECUTION_TARGET == 'local' &&
-                           params.PLATFORM == 'Android') {
+            steps {
+                script {
 
-                       bat 'adb version'
-                       bat 'adb devices -l'
-                       bat 'appium --version'
+                    if (params.PLATFORM == 'Android') {
 
-                       bat 'curl.exe --fail --silent --show-error http://127.0.0.1:4723/status'
-                   }
-               }
+                        executeCommand('adb devices -l')
 
-               echo 'Environment validation completed successfully'
-           }
-       }
+                    } else if (params.PLATFORM == 'iOS') {
 
-       stage('Build') {
-           steps {
-               bat 'mvn clean test-compile'
-           }
-       }
+                        if (!isUnix()) {
+                            error('Local iOS execution requires macOS')
+                        }
 
-       stage('Test Execution') {
-           steps {
-               script {
+                        sh 'test "$(uname -s)" = Darwin'
 
-                   def command = 'mvn test'
+                        executeCommand('xcrun simctl list devices')
+                    }
 
-                   command += ' "-Dplatform=%PLATFORM%"'
-                   command += ' "-Dexecution.target=%EXECUTION_TARGET%"'
-                   command += ' "-Dparallel.enabled=%PARALLEL_ENABLED%"'
-                   command += ' "-Dthread.count=%THREAD_COUNT%"'
-                   command += ' "-Dretry.count=%RETRY_COUNT%"'
+                    if (isUnix()) {
+                        sh 'curl --fail --silent --show-error --max-time 15 http://127.0.0.1:4723/status'
+                    } else {
+                        bat 'curl.exe --fail --silent --show-error --max-time 15 http://127.0.0.1:4723/status'
+                    }
 
-                   if (params.PARALLEL_ENABLED) {
-                       command += ' "-Ddevice.udids=%DEVICE_UDIDS%"'
-                   } else if (params.DEVICE_UDID.trim()) {
-                       command += ' "-Dudid=%DEVICE_UDID%"'
-                   }
+                    echo 'Environment validation completed successfully'
+                }
+            }
+        }
 
-                   if (params.TEST_TAGS.trim()) {
-                       command += ' "-Dcucumber.filter.tags=%TEST_TAGS%"'
-                   }
+        stage('Build') {
+            steps {
+                script {
+                    executeCommand('mvn clean test-compile')
+                }
+            }
+        }
 
-                   bat command
-               }
-           }
-       }
+        stage('Test Execution') {
+            steps {
+                script {
+
+                    def command = 'mvn test'
+
+                    command += " \"-Dplatform=${params.PLATFORM}\""
+                    command += " \"-Dexecution.target=${params.EXECUTION_TARGET}\""
+                    command += " \"-Dparallel.enabled=${params.PARALLEL_ENABLED}\""
+                    command += " \"-Dthread.count=${params.THREAD_COUNT.toInteger()}\""
+                    command += " \"-Dretry.count=${params.RETRY_COUNT.toInteger()}\""
+
+                    if (params.EXECUTION_TARGET == 'local') {
+
+                        if (params.PARALLEL_ENABLED) {
+
+                            command += " \"-Ddevice.udids=${params.DEVICE_UDIDS}\""
+
+                        } else if (params.DEVICE_UDID.trim()) {
+
+                            command += " \"-Dudid=${params.DEVICE_UDID}\""
+                        }
+                    }
+
+                    if (params.TEST_TAGS.trim()) {
+
+                        command += " \"-Dcucumber.filter.tags=${params.TEST_TAGS}\""
+                    }
+
+                    executeCommand(command)
+                }
+            }
+        }
     }
 
     post {
         always {
+
+            archiveArtifacts(
+                artifacts: 'target/cucumber-reports/**/*, target/logs/**/*, target/surefire-reports/**/*',
+                allowEmptyArchive: true
+            )
 
             junit(
                 testResults: 'target/surefire-reports/TEST-*.xml',
@@ -198,11 +228,6 @@ pipeline {
                 alwaysLinkToLastBuild: true,
                 allowMissing: true
             ])
-
-            archiveArtifacts(
-                artifacts: 'target/cucumber-reports/**/*, target/logs/**/*, target/surefire-reports/**/*',
-                allowEmptyArchive: true
-            )
         }
 
         success {
@@ -212,5 +237,14 @@ pipeline {
         failure {
             echo 'Build failed. Please review the execution logs and reports'
         }
+    }
+}
+
+def executeCommand(String command) {
+
+    if (isUnix()) {
+        sh command
+    } else {
+        bat command
     }
 }
