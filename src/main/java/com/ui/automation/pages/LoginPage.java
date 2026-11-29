@@ -5,7 +5,6 @@ import org.openqa.selenium.WebElement;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -111,8 +110,6 @@ public class LoginPage extends BasePage{
         LOGGER.debug("Entering date into date input field");
         String date = value.replace("/", "");
         type(dateInputField, date);
-        LOGGER.debug("Waiting for date confirmation button to be clickable");
-        wait.until(ExpectedConditions.elementToBeClickable(confirmButton));
     }
 
     public void clickConfirmButton() {

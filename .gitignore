@@ -6,8 +6,19 @@ target/
 *.iml
 out/
 
+# VS Code
+.vscode/
+
+# Qodo
+.qodo/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
 # Logs
 *.log
+!execution-evidence/**/*.log
 
 # Test reports
 test-output/

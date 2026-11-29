@@ -1,6 +1,6 @@
 Feature: Login functionality
 
-  @smoke @login
+  @smoke @regression @login
   Scenario: Verify Home screen is displayed on logging in with valid credentials
     Given the app is launched
     And user loads "login" test data
@@ -11,7 +11,7 @@ Feature: Login functionality
     And user clicks Submit button
     Then user sees the expected screen
 
-  @smoke @login
+  @negative @regression @login
   Scenario: Verify validation error when submitting empty login fields
     Given the app is launched
     And user loads "login" test data
@@ -23,7 +23,7 @@ Feature: Login functionality
     Then user sees the expected error messages
     And user sees the expected screen
 
-  @ui @login
+  @ui @regression @login
   Scenario: Verify the UI elements in the Login screen
     Given the app is launched
     Then user verifies the following UI elements are displayed

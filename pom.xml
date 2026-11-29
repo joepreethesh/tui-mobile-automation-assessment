@@ -13,8 +13,6 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <cucumber.version>7.18.1</cucumber.version>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
         <log4j2.version>2.25.5</log4j2.version>
         <thread.count>1</thread.count>
     </properties>
@@ -32,8 +30,8 @@
     <dependencies>
         <dependency>
             <groupId>io.appium</groupId>
-            <artifactId>java-client</artifactId
-            ><version>9.3.0</version>
+            <artifactId>java-client</artifactId>
+            <version>9.3.0</version>
         </dependency>
         <dependency>
             <groupId>io.cucumber</groupId>
@@ -90,9 +88,6 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
-                <configuration>
-                    <release>21</release>
-                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
