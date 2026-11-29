@@ -647,7 +647,6 @@ The evidence includes:
 | appium-inspector | Element inspection and locator screenshots |
 | successful-execution | Successful execution reports, logs and screenshots |
 | failure-handling | Intentional failure execution reports, logs and screenshots |
-| retry-handling | Evidence collected while testing retry handling |
 | parallel-execution | Parallel Android execution evidence |
 | jenkins-sequential | Jenkins sequential execution evidence |
 | jenkins-parallel | Jenkins parallel execution evidence |
