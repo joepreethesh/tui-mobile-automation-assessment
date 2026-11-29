@@ -16,6 +16,7 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <log4j2.version>2.25.5</log4j2.version>
+        <thread.count>1</thread.count>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -101,6 +102,12 @@
                     <includes>
                         <include>**/TestRunner.java</include>
                     </includes>
+                    <properties>
+                        <property>
+                            <name>dataproviderthreadcount</name>
+                            <value>${thread.count}</value>
+                        </property>
+                    </properties>
                     <systemPropertyVariables>
                         <cucumber.publish.quiet>true</cucumber.publish.quiet>
                     </systemPropertyVariables>
