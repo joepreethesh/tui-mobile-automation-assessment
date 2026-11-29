@@ -1,6 +1,7 @@
 package com.ui.automation.hooks;
 
 import com.ui.automation.drivermanager.AppiumDriverManager;
+import io.appium.java_client.AppiumDriver;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
@@ -22,6 +23,14 @@ public class Hooks {
         LOGGER.info("========================================");
 
         AppiumDriverManager.initializeDriver();
+        AppiumDriver driver = AppiumDriverManager.getDriver();
+        scenario.log("Platform: " + driver.getCapabilities().getPlatformName());
+        scenario.log("Device UDID: " + driver.getCapabilities().getCapability("appium:udid"));
+        scenario.log("Device Name: " + driver.getCapabilities().getCapability("appium:deviceName"));
+        scenario.log("Platform Version: " + driver.getCapabilities().getCapability("appium:platformVersion"));
+        scenario.log("System Port: " + driver.getCapabilities().getCapability("appium:systemPort"));
+        scenario.log("Session ID: " + driver.getSessionId());
+        scenario.log("Execution Thread: " + Thread.currentThread().getName());
     }
 
     @After
