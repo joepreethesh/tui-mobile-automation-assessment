@@ -1,0 +1,50 @@
+  Command executed:
+  adb -s RZGL52Z4MDY shell dumpsys activity activities | findstr /i "com.tui.qa.challenge"
+
+  * Task{6dd3c73 #4317 type=standard A=10424:com.tui.qa.challenge U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+    mLastPausedActivity: ActivityRecord{249328324 u0 com.tui.qa.challenge/.MainActivity t4317}
+    topResumedActivity=ActivityRecord{128238042 u0 com.tui.qa.challenge/.MainActivity t4317}
+    * Hist  #1: ActivityRecord{128238042 u0 com.tui.qa.challenge/.MainActivity t4317}
+      packageName=com.tui.qa.challenge processName=com.tui.qa.challenge
+      app=ProcessRecord{95dd6ab 8221:com.tui.qa.challenge/u0a424}
+      Intent { flg=0x10000000 xflg=0x5 cmp=com.tui.qa.challenge/.MainActivity }
+      rootOfTask=false task=Task{6dd3c73 #4317 type=standard A=10424:com.tui.qa.challenge}
+      taskAffinity=10424:com.tui.qa.challenge
+      mActivityComponent=com.tui.qa.challenge/.MainActivity
+      baseDir=/data/app/~~3B6reo3X0f2BQ0_v3tR2Ug==/com.tui.qa.challenge-rvnFTAig1gj8zpb-1PSc4w==/base.apk
+      dataDir=/data/user/0/com.tui.qa.challenge
+      windows=[Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}]
+    * Hist  #0: ActivityRecord{249328324 u0 com.tui.qa.challenge/.MainActivity t4317}
+      packageName=com.tui.qa.challenge processName=com.tui.qa.challenge
+      app=ProcessRecord{95dd6ab 8221:com.tui.qa.challenge/u0a424}
+      Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 xflg=0x4 cmp=com.tui.qa.challenge/.MainActivity bnds=[41,1330][290,1602] }
+      rootOfTask=true task=Task{6dd3c73 #4317 type=standard A=10424:com.tui.qa.challenge}
+      taskAffinity=10424:com.tui.qa.challenge
+      mActivityComponent=com.tui.qa.challenge/.MainActivity
+      baseDir=/data/app/~~3B6reo3X0f2BQ0_v3tR2Ug==/com.tui.qa.challenge-rvnFTAig1gj8zpb-1PSc4w==/base.apk
+      dataDir=/data/user/0/com.tui.qa.challenge
+      windows=[Window{657a87b u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}]
+    Resumed: ActivityRecord{128238042 u0 com.tui.qa.challenge/.MainActivity t4317}
+  ResumedActivity: ActivityRecord{128238042 u0 com.tui.qa.challenge/.MainActivity t4317}
+  topDisplayFocusedRootTask=Task{6dd3c73 #4317 type=standard A=10424:com.tui.qa.challenge}
+  deepestLastOrientationSource=ActivityRecord{128238042 u0 com.tui.qa.challenge/.MainActivity t4317}
+  mCurrentFocus=Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}
+  mFocusedApp=ActivityRecord{128238042 u0 com.tui.qa.challenge/.MainActivity t4317}
+  mObscuringWindow=Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}
+      mPreferredTopFocusableRootTask=Task{6dd3c73 #4317 type=standard A=10424:com.tui.qa.challenge}
+      mLastFocusedRootTask=Task{6dd3c73 #4317 type=standard A=10424:com.tui.qa.challenge}
+      * Task{6dd3c73 #4317 type=standard A=10424:com.tui.qa.challenge U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=2}
+        * ActivityRecord{128238042 u0 com.tui.qa.challenge/.MainActivity t4317}
+        * ActivityRecord{249328324 u0 com.tui.qa.challenge/.MainActivity t4317}
+    mFocusedWindow=Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}
+    mTopFullscreenOpaqueWindowState=Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}
+    mSystemBarColorApps={ActivityRecord{128238042 u0 com.tui.qa.challenge/.MainActivity t4317}}
+    mNavBarColorWindowCandidate=Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}
+    mNavBarBackgroundWindowCandidate=Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}
+      Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}
+      Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}:
+        mControlTarget=Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}
+        mControlTarget=Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}
+        mControlTarget=Window{d69b232 u0 com.tui.qa.challenge/com.tui.qa.challenge.MainActivity}
+        (fullscreen) Task{6dd3c73 #4317 type=standard A=10424:com.tui.qa.challenge}
+  VisibleActivityProcess:[ ProcessRecord{95dd6ab 8221:com.tui.qa.challenge/u0a424}]

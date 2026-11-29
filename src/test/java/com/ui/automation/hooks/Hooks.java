@@ -2,11 +2,16 @@ package com.ui.automation.hooks;
 
 import com.ui.automation.drivermanager.AppiumDriverManager;
 import io.appium.java_client.AppiumDriver;
+import com.ui.automation.utils.ConfigReader;
+import io.cucumber.java.Status;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.UUID;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -38,17 +43,12 @@ public class Hooks {
         try {
             if (scenario.isFailed()) {
                 LOGGER.error("Scenario failed: {}", scenario.getName());
-                if(AppiumDriverManager.getDriver() != null) {
-                    try {
-                        LOGGER.info("Capturing failure screenshot");
-                        byte[] screenshot = ((TakesScreenshot) AppiumDriverManager.getDriver()).getScreenshotAs(OutputType.BYTES);
-                        scenario.attach(screenshot, "image/png", "Failure screenshot");
-                        LOGGER.info("Failure screenshot attached successfully");
-                    } catch (Exception e) {
-                        LOGGER.error("Failed to capture or attach screenshot", e);
-                    }
-                } else {
-                    LOGGER.warn("Cannot capture screenshot: No active driver");
+                if (ConfigReader.getBoolean("screenshot.on.failure")) {
+                    captureScreenshot(scenario, "Failure");
+                }
+            } else if (scenario.getStatus() == Status.PASSED) {
+                if (ConfigReader.getBoolean("screenshot.on.success")) {
+                    captureScreenshot(scenario, "Success");
                 }
             }
         } finally {
@@ -59,6 +59,29 @@ public class Hooks {
                 LOGGER.info("Scenario status: {}", scenario.getStatus());
                 LOGGER.info("========================================");
             }
+        }
+    }
+
+    private void captureScreenshot(Scenario scenario, String status) {
+        AppiumDriver driver = AppiumDriverManager.getDriver();
+        if (driver == null) {
+            LOGGER.warn("Cannot capture screenshot: No active driver");
+            return;
+        }
+        try {
+            LOGGER.info("Capturing {} screenshot", status);
+            byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+            scenario.attach(screenshot, "image/png", status + " screenshot");
+            LOGGER.info("{} screenshot attached successfully", status);
+            Path screenshotDirectory = Path.of("target", "screenshots", status.toLowerCase());
+            Files.createDirectories(screenshotDirectory);
+            String scenarioName = scenario.getName().replaceAll("[^a-zA-Z0-9_-]", "_");
+            String fileName = scenarioName + "_" + UUID.randomUUID() + ".png";
+            Path screenshotPath = screenshotDirectory.resolve(fileName);
+            Files.write(screenshotPath, screenshot);
+            LOGGER.info("Screenshot saved: {}", screenshotPath);
+        } catch (Exception e) {
+            LOGGER.error("Failed to capture or save screenshot", e);
         }
     }
 }

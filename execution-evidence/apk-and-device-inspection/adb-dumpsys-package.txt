@@ -1,0 +1,161 @@
+Command executed:
+adb -s RZGL52Z4MDY shell dumpsys package com.tui.qa.challenge
+
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        310b4ba com.tui.qa.challenge/.MainActivity filter 709cf6b
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        4221ac8 com.tui.qa.challenge/androidx.profileinstaller.ProfileInstallReceiver filter 273f747
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        4221ac8 com.tui.qa.challenge/androidx.profileinstaller.ProfileInstallReceiver filter 55e8761
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        4221ac8 com.tui.qa.challenge/androidx.profileinstaller.ProfileInstallReceiver filter c856286
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        4221ac8 com.tui.qa.challenge/androidx.profileinstaller.ProfileInstallReceiver filter 8a21b74
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+
+
+Permissions:
+  Permission [com.tui.qa.challenge.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (7d2dda4):
+    sourcePackage=com.tui.qa.challenge
+    uid=10424 gids=[] type=0 prot=signature
+    perm=PermissionInfo{7747434 com.tui.qa.challenge.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  com.tui.qa.challenge/androidx.startup.InitializationProvider:
+    Provider{c35825d com.tui.qa.challenge/androidx.startup.InitializationProvider}
+
+ContentProvider Authorities:
+  [com.tui.qa.challenge.androidx-startup]:
+    Provider{c35825d com.tui.qa.challenge/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{528870d com.tui.qa.challenge}
+
+Key Set Manager:
+  [com.tui.qa.challenge]
+      Signing KeySets: 220
+
+Packages:
+  Package [com.tui.qa.challenge] (3cf707c):
+    appId=10424
+    pkg=Package{bfe9fa0 com.tui.qa.challenge}
+    codePath=/data/app/~~3B6reo3X0f2BQ0_v3tR2Ug==/com.tui.qa.challenge-rvnFTAig1gj8zpb-1PSc4w==
+    resourcePath=/data/app/~~3B6reo3X0f2BQ0_v3tR2Ug==/com.tui.qa.challenge-rvnFTAig1gj8zpb-1PSc4w==
+    legacyNativeLibraryDir=/data/app/~~3B6reo3X0f2BQ0_v3tR2Ug==/com.tui.qa.challenge-rvnFTAig1gj8zpb-1PSc4w==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=24 targetSdk=34
+    minExtensionVersions=[]
+    versionName=1.0
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-10-27 18:02:43
+    lastUpdateTime=2026-10-27 18:02:51
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    category=manifest: -1, override: -1, by user: -1
+    packageSource=1
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{5cce759 version:2, signatures:[b6332b87], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    componentsDeclared=3
+    declared permissions:
+      com.tui.qa.challenge.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      android.permission.INTERNET
+      com.tui.qa.challenge.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      android.permission.INTERNET: granted=true
+      com.tui.qa.challenge.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+    User 0: ceDataInode=138641 deDataInode=193975 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/com.tui.qa.challenge
+      firstInstallTime=2026-10-27 18:02:51
+      uninstallReason=0
+      gids=[3003]
+      runtime permissions:
+
+Dexopt state:
+  [com.tui.qa.challenge]
+    path: /data/app/~~3B6reo3X0f2BQ0_v3tR2Ug==/com.tui.qa.challenge-rvnFTAig1gj8zpb-1PSc4w==/base.apk
+      arm64: [status=speed-profile] [reason=bg-dexopt] [primary-abi]
+        [location is /data/app/~~3B6reo3X0f2BQ0_v3tR2Ug==/com.tui.qa.challenge-rvnFTAig1gj8zpb-1PSc4w==/oat/arm64/base.odex]
+
+Profile utilization state:
+  Current state:
+    Version: 2.1.1
+    Start reason: boot-no-update
+    Start time: not started
+    Finish time: not finished
+    PU_StatusWatcher:
+      Initial thermal status: 0
+      Thermal status: 0
+      Screen off: false
+      Low battery: true
+    PU_DexoptTrigger:
+      Dexopt concurrency: 4
+      Dexopting: false
+    PU_Storage:
+      Stored apps:
+        com.whatsapp 37
+        money.super.payments 46
+        com.samsung.android.dialer 57
+        com.google.android.apps.messaging 65
+        com.nextbillion.groww 70
+        in.amazon.mShop.android.shopping 78
+        com.google.android.googlequicksearchbox 80
+        com.truecaller 88
+        com.google.android.apps.nbu.paisa.user 94
+        com.google.android.youtube 101
+        com.samsung.android.game.gamehome 114
+        com.sec.android.easyMover 114
+        com.google.android.gm 115
+        com.samsung.android.app.notes 115
+        com.july.ndtv 119
+        com.samsung.android.bixby.agent 122
+        com.samsung.android.app.reminder 123
+        com.android.vending 128
+        com.samsung.android.app.contacts 128
+        com.fourdegreewater.wintwealth 129
+        com.eterno 131
+        com.myairtelapp 137
+        com.google.android.apps.tachyon 138
+        com.android.settings 139
+        com.freedom.android 142
+        com.microsoft.office.outlook 155
+        com.azure.authenticator 160
+        com.flipkart.android 162
+        com.samsung.android.app.find 174
+    Stored PU state:
+    Stored SCPM state:
+      packages-9a07:
+        [                                            ]
+      disable-2bb4:
+        [                                            ]
+

@@ -1,0 +1,4 @@
+List of devices attached
+RZGL52Z4MDY            device product:m36xins model:SM_M366B device:m36x transport_id:7
+emulator-5556          device product:sdk_gphone_x86 model:sdk_gphone_x86 device:generic_x86_arm transport_id:5
+

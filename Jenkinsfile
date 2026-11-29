@@ -211,7 +211,7 @@ pipeline {
         always {
 
             archiveArtifacts(
-                artifacts: 'target/cucumber-reports/**/*, target/logs/**/*, target/surefire-reports/**/*',
+                artifacts: 'target/cucumber-reports/**/*, target/logs/**/*, target/surefire-reports/**/*,target/screenshots/**/*',
                 allowEmptyArchive: true
             )
 
