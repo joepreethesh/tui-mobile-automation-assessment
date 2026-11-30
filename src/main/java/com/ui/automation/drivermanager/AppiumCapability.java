@@ -30,21 +30,17 @@ public class AppiumCapability {
 
     public static XCUITestOptions getIOSOptions() {
         LOGGER.debug("Configuring iOS capabilities");
-
         XCUITestOptions options = new XCUITestOptions()
                 .setAutomationName(ConfigReader.get("ios.automation.name"))
                 .setNoReset(ConfigReader.getBoolean("app.noReset"))
                 .setFullReset(ConfigReader.getBoolean("app.fullReset"))
-                .setNewCommandTimeout(Duration.ofSeconds(ConfigReader.getInt("new.command.timeout")));
+                .setNewCommandTimeout(Duration.ofSeconds(
+                        ConfigReader.getInt("new.command.timeout")));
         String deviceName = ConfigReader.get("ios.device.name");
-        options.setWdaLocalPort(ConfigReader.getInt("ios.wda.local.port"));
-
         if (!deviceName.isBlank()) {
             options.setDeviceName(deviceName);
         }
-
         String platformVersion = ConfigReader.get("ios.platform.version");
-
         if (!platformVersion.isBlank()) {
             options.setPlatformVersion(platformVersion);
         }

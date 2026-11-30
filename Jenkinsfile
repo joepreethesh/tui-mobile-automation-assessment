@@ -104,25 +104,18 @@ pipeline {
                     if (!(params.TEST_TAGS ==~ /[a-zA-Z0-9_@() .-]*/)) {
                         error('Invalid Cucumber tag expression')
                     }
-
                     if (params.PARALLEL_ENABLED) {
-
-                        if (params.EXECUTION_TARGET != 'local' ||
-                                params.PLATFORM != 'Android') {
+                        if (params.EXECUTION_TARGET != 'local') {
                             error('Parallel device allocation is currently supported only for local Android execution')
                         }
-
                         if (!params.DEVICE_UDIDS.trim()) {
                             error('Device UDIDs are required for parallel execution')
                         }
-
                         def devices = params.DEVICE_UDIDS.split(',', -1)
-
                         if (params.THREAD_COUNT.toInteger() > devices.length) {
                             error('Thread count cannot exceed the number of configured devices')
                         }
                     }
-
                     echo 'Build parameter validation completed successfully'
                 }
             }

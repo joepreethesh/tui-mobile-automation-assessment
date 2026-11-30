@@ -76,9 +76,9 @@ public class AppiumDriverManager {
                 ALLOCATED_DEVICE.set(device);
 
                 options.setUdid(device.udid());
-                options.setSystemPort(device.systemPort());
+                options.setSystemPort(device.port());
 
-                LOGGER.info("Parallel execution on device: {} | System port: {}", device.udid(), device.systemPort());
+                LOGGER.info("Parallel execution on device: {} | System port: {}", device.udid(), device.port());
 
             } else {
                 String udid = getDeviceUdid();
@@ -112,39 +112,45 @@ public class AppiumDriverManager {
     // 3. Initialize iOS driver
     private static void initializeIOSDriver() {
         LOGGER.info("Initializing iOS driver");
-
         XCUITestOptions options = AppiumCapability.getIOSOptions();
         String url = getServerUrl();
-
         if (isCloudExecution()) {
-
             LOGGER.info("Configuring iOS cloud execution");
             options.setApp(getCloudAppId());
-
         } else {
-
             String appPath = ConfigReader.get("ios.app.path");
             String bundleId = ConfigReader.get("ios.bundle.id");
-            String udid = getDeviceUdid();
-
-            if (udid.isBlank() || "auto".equalsIgnoreCase(udid)) {
-                options.setUdid("auto");
-                LOGGER.info("Automatically detecting connected iOS device");
+            if (ConfigReader.getBoolean("parallel.enabled")) {
+                DeviceManager.Device device = DeviceManager.acquireDevice();
+                ALLOCATED_DEVICE.set(device);
+                options.setUdid(device.udid());
+                options.setWdaLocalPort(device.port());
+                options.setMjpegServerPort(device.mjpegPort());
+                String derivedDataPath = Path.of(ConfigReader.get("ios.derived.data.path"), device.udid()).toAbsolutePath().normalize().toString();
+                options.setDerivedDataPath(derivedDataPath);
+                LOGGER.info("Parallel execution on device: {} | WDA local port: {} | MJPEG port: {}",
+                        device.udid(), device.port(), device.mjpegPort());
+                LOGGER.debug("WDA derived data path: {}", derivedDataPath);
             } else {
-                options.setUdid(udid);
-                LOGGER.info("Executing on iOS device UDID: {}", udid);
+                String udid = getDeviceUdid();
+                if (udid.isBlank() || "auto".equalsIgnoreCase(udid)) {
+                    options.setUdid("auto");
+                    LOGGER.info("Automatically detecting connected iOS device");
+                } else {
+                    options.setUdid(udid);
+                    LOGGER.info("Executing on iOS device UDID: {}", udid);
+                }
+                options.setWdaLocalPort(ConfigReader.getInt("ios.wda.local.port"));
+                options.setMjpegServerPort(ConfigReader.getInt("ios.mjpeg.server.port"));
             }
-
             if (!appPath.isBlank()) {
                 options.setApp(getLocalAppPath("ios.app.path"));
             } else if (!bundleId.isBlank()) {
                 options.setBundleId(bundleId);
             } else {
-                throw new IllegalStateException(
-                        "iOS application path or bundle ID must be configured");
+                throw new IllegalStateException("iOS application path or bundle ID must be configured");
             }
         }
-
         try {
             LOGGER.debug("Connecting to Appium server");
             DRIVER.set(new IOSDriver(URI.create(url).toURL(), options));
