@@ -38,10 +38,25 @@ public class ConfigReader {
     }
 
     public static boolean getBoolean(String key) {
-        return Boolean.parseBoolean(get(key));
+        String value = get(key);
+        if ("true".equalsIgnoreCase(value)) {
+            return true;
+        }
+        if ("false".equalsIgnoreCase(value)) {
+            return false;
+        }
+        throw new IllegalArgumentException(
+                "Invalid boolean value for configuration key: " + key);
     }
 
     public static int getInt(String key) {
-        return Integer.parseInt(get(key));
+        String value = get(key);
+
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(
+                    "Invalid integer value for configuration key: " + key, e);
+        }
     }
 }

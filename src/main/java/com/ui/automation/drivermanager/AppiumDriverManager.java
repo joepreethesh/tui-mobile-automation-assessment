@@ -51,15 +51,7 @@ public class AppiumDriverManager {
 
     // 1. Get platform from Maven or config.properties
     private static String getPlatform() {
-        String platform = System.getProperty("platform");
-        if (platform == null || platform.isBlank()) {
-            platform = ConfigReader.get("platform.name");
-        }
-        if (platform == null || platform.isBlank()) {
-            platform = "Android";
-        }
-        LOGGER.info("Executing on platform: {}", platform);
-        return platform;
+        return ConfigReader.get("platform.name");
     }
 
     // 2. Initialize Android driver

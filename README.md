@@ -268,7 +268,7 @@ Replace DEVICE_ID with the actual device UDID.
 
 ### 10.3 Execute Using Command-Line Configuration
 ```bash
-mvn clean test "-Dplatform=Android" "-Dexecution.target=local" "-Ddevice.udid=DEVICE_ID" "-Dparallel.enabled=false" "-Dthread.count=1" "-Dretry.count=1"
+mvn clean test "-Dplatform.name=Android" "-Dexecution.target=local" "-Dparallel.enabled=true" "-Dthread.count=2" "-Ddevice.udids=DEVICE_ID_1,DEVICE_ID_2"
 ```
 This command executes the scenarios sequentially on the selected Android device.
 The configuration file does not need to be modified for each execution.
@@ -312,7 +312,7 @@ Once the scenario is completed, the driver is closed and the device is returned 
 
 Example:
 ```bash
-mvn clean test "-Dplatform=Android" "-Dexecution.target=local" "-Dparallel.enabled=true" "-Dthread.count=2" "-Ddevice.udids=DEVICE_ID_1,DEVICE_ID_2"
+mvn clean test "-Dplatform.name=Android" "-Dexecution.target=local" "-Dparallel.enabled=true" "-Dthread.count=2" "-Ddevice.udids=DEVICE_ID_1,DEVICE_ID_2"
 ```
 Replace the device IDs with the actual connected device UDIDs.
 Parallel execution was tested using one real Android device and one Android emulator.

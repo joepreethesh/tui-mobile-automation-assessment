@@ -178,7 +178,7 @@ pipeline {
 
                     def command = 'mvn test'
 
-                    command += " \"-Dplatform=${params.PLATFORM}\""
+                    command += " \"-Dplatform.name=${params.PLATFORM}\""
                     command += " \"-Dexecution.target=${params.EXECUTION_TARGET}\""
                     command += " \"-Dparallel.enabled=${params.PARALLEL_ENABLED}\""
                     command += " \"-Dthread.count=${params.THREAD_COUNT.toInteger()}\""
