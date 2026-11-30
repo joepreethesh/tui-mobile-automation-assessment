@@ -15,12 +15,30 @@ public class RetryAnalyzer implements IRetryAnalyzer {
     private static final Logger LOGGER = LogManager.getLogger(RetryAnalyzer.class);
     private final int maxRetryCount = ConfigReader.getInt("retry.count");
     private final Map<String, Integer> retryCounts = new HashMap<>();
+    PickleWrapper pickleWrapper = null;
 
     @Override
     public synchronized boolean retry(ITestResult result) {
         if (maxRetryCount < 0) {
             throw new IllegalArgumentException("Retry count cannot be negative");
         }
+
+        Object[] parameters = result.getParameters();
+
+        if (parameters != null) {
+            for (Object parameter : parameters) {
+                if (parameter instanceof PickleWrapper) {
+                    pickleWrapper = (PickleWrapper) parameter;
+                    break;
+                }
+            }
+        }
+
+        if (pickleWrapper == null) {
+            LOGGER.warn("Retry skipped: Cucumber scenario parameter not found");
+            return false;
+        }
+
         PickleWrapper pickleWrapper = (PickleWrapper) result.getParameters()[0];
         String scenarioName = pickleWrapper.getPickle().getName();
         String scenarioKey = pickleWrapper.getPickle().getUri().toString() + ":" + pickleWrapper.getPickle().getLine();
