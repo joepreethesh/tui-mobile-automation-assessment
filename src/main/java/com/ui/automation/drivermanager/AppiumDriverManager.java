@@ -105,8 +105,7 @@ public class AppiumDriverManager {
                 options.setAppPackage(appPackage);
                 options.setAppActivity(appActivity);
             } else {
-                throw new IllegalStateException(
-                        "Android application path or package and activity must be configured");
+                throw new IllegalStateException("Android application path or package and activity must be configured");
             }
         }
 
