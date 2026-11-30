@@ -36,8 +36,8 @@ public class AppiumCapability {
                 .setNoReset(ConfigReader.getBoolean("app.noReset"))
                 .setFullReset(ConfigReader.getBoolean("app.fullReset"))
                 .setNewCommandTimeout(Duration.ofSeconds(ConfigReader.getInt("new.command.timeout")));
-        String deviceName =
-                ConfigReader.get("ios.device.name");
+        String deviceName = ConfigReader.get("ios.device.name");
+        options.setWdaLocalPort(ConfigReader.getInt("ios.wda.local.port"));
 
         if (!deviceName.isBlank()) {
             options.setDeviceName(deviceName);
