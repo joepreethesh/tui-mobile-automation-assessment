@@ -10,6 +10,8 @@ Feature: Login functionality
     When user enters login details
     And user clicks Submit button
     Then user sees the expected screen
+    And user sees "All" tab selected
+    And user sees content cards displayed
 
   @negative @regression @login
   Scenario: Verify validation error when submitting empty login fields

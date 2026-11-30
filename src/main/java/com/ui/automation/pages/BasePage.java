@@ -39,7 +39,8 @@ public class BasePage {
 
     protected void click(WebElement element) {
         LOGGER.debug("Waiting for element to be clickable");
-        wait.until(ExpectedConditions.elementToBeClickable(element)).click();
+        WebElement clickableElement = wait.until(ExpectedConditions.elementToBeClickable(element));
+        clickableElement.click();
         LOGGER.debug("Element clicked successfully");
     }
 

@@ -22,10 +22,8 @@ public class HomeSteps {
         LOGGER.info("Verifying content under tabs: {}", tabs);
         for (String tab : tabs) {
             homePage.selectTab(tab);
-            Assert.assertTrue(homePage.isTabSelected(tab), "Tab is not selected: " + tab);
-            LOGGER.info("{} tab selection verified successfully", tab);
-            Assert.assertTrue(homePage.isContentDisplayed(), "Content is not displayed under: " + tab);
-            LOGGER.info("Content visibility verified under {} tab", tab);
+            verifyTabSelected(tab);
+            verifyContentDisplayed();
         }
         LOGGER.info("Content visibility verified under all specified tabs");
     }
@@ -39,5 +37,17 @@ public class HomeSteps {
     public void userSeesHomeScreen() {
         Assert.assertTrue(homePage.isHomeScreenDisplayed(), "Home screen is not displayed");
         LOGGER.info("Home screen verification successful");
+    }
+
+    @Then("user sees {string} tab selected")
+    public void verifyTabSelected(String tab) {
+        Assert.assertTrue(homePage.isTabSelected(tab), "Tab is not selected: " + tab);
+        LOGGER.info("{} tab selection verified successfully", tab);
+    }
+
+    @Then("user sees content cards displayed")
+    public void verifyContentDisplayed() {
+        Assert.assertTrue(homePage.isContentDisplayed(), "Content cards are not displayed");
+        LOGGER.info("Content cards visibility verified successfully");
     }
 }
