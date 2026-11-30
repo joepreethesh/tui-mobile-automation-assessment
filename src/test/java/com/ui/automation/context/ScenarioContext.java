@@ -26,9 +26,4 @@ public class ScenarioContext {
         }
         return value.asText();
     }
-
-    public void clear() {
-        testData = null;
-        LOGGER.debug("Scenario context cleared");
-    }
 }
