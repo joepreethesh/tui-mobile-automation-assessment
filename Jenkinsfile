@@ -185,22 +185,15 @@ pipeline {
                     command += " \"-Dretry.count=${params.RETRY_COUNT.toInteger()}\""
 
                     if (params.EXECUTION_TARGET == 'local') {
-
                         if (params.PARALLEL_ENABLED) {
-
                             command += " \"-Ddevice.udids=${params.DEVICE_UDIDS}\""
-
                         } else if (params.DEVICE_UDID.trim()) {
-
-                            command += " \"-Dudid=${params.DEVICE_UDID}\""
+                            command += " \"-Ddevice.udid=${params.DEVICE_UDID}\""
                         }
                     }
-
                     if (params.TEST_TAGS.trim()) {
-
                         command += " \"-Dcucumber.filter.tags=${params.TEST_TAGS}\""
                     }
-
                     executeCommand(command)
                 }
             }

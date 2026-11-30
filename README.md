@@ -160,9 +160,8 @@ platform.version=
 automation.name=UiAutomator2
 
 app.path=apps/TUIChallengeApp.apk
-app.package=
-app.activity=
-
+app.package=com.tui.qa.challenge
+app.activity=com.tui.qa.challenge.MainActivity
 android.system.port=8200
 
 app.noReset=false
@@ -188,40 +187,41 @@ cloud.app.id=
 
 ### 7.1 Configuration Properties
 
-| Property | Description |
-|---|---|
-| execution.target | Selects local or cloud execution |
-| platform.name | Selects Android or iOS |
-| device.name | Name of the device |
-| device.udid | UDID for single-device execution |
-| platform.version | Android platform version |
-| automation.name | Appium automation driver |
-| app.path | Path to the application file |
-| app.package | Android application package |
-| app.activity | Android launch activity |
-| android.system.port | System port used by UiAutomator2 |
-| app.noReset | Controls application reset behaviour |
-| app.fullReset | Controls full application reset |
-| appium.server.url | Local Appium server URL |
-| explicit.wait | Explicit wait duration in seconds |
-| new.command.timeout | Appium command timeout in seconds |
-| screenshot.on.failure | Enables failure screenshots |
-| screenshot.on.success | Enables successful scenario screenshots |
-| retry.count | Number of retry attempts |
-| parallel.enabled | Enables parallel device allocation |
-| thread.count | Number of execution threads |
-| device.udids | Comma-separated device UDIDs |
-| cloud.url | Cloud Appium server URL |
-| cloud.app.id | Application identifier on the cloud platform |
+| Property | Description                                     |
+|---|-------------------------------------------------|
+| execution.target | Selects local or cloud execution                |
+| platform.name | Selects Android or iOS                          |
+| device.name | Name of the device                              |
+| device.udid | UDID for single-device Android or iOS execution |
+| platform.version | Android platform version                        |
+| automation.name | Appium automation driver                        |
+| app.path | Path to the application file                    |
+| app.package | Android application package                     |
+| app.activity | Android launch activity                         |
+| android.system.port | System port used by UiAutomator2                |
+| app.noReset | Controls application reset behaviour            |
+| app.fullReset | Controls full application reset                 |
+| appium.server.url | Local Appium server URL                         |
+| explicit.wait | Explicit wait duration in seconds               |
+| new.command.timeout | Appium command timeout in seconds               |
+| screenshot.on.failure | Enables failure screenshots                     |
+| screenshot.on.success | Enables successful scenario screenshots         |
+| retry.count | Number of retry attempts                        |
+| parallel.enabled | Enables parallel device allocation              |
+| thread.count | Number of execution threads                     |
+| device.udids | Comma-separated device UDIDs                    |
+| cloud.url | Cloud Appium server URL                         |
+| cloud.app.id | Application identifier on the cloud platform    |
 
 The configuration values can be overridden using Maven system properties.
 
 For example:
 ```bash
-mvn clean test "-Dudid=DEVICE_ID"
+mvn clean test "-Ddevice.udid=DEVICE_ID"
 ```
-The command-line UDID takes priority over the device.udid value in the configuration file.
-If only one Android device is connected, the UDID can be left empty. When multiple devices are connected, specify the required device UDID.
+The command-line device.udid value takes priority over the value in the configuration file. The same property is used for
+both Android and iOS single-device execution. If only one Android device is connected, the UDID can be left empty.
+When multiple devices are connected, specify the required device UDID.
 
 ## 8. Start Appium Server
 Open a separate terminal and start Appium:
@@ -262,13 +262,13 @@ This executes all five scenarios using the configuration file values.
 ### 10.2 Execute on a Specific Device
 
 ```bash
-mvn clean test "-Dudid=DEVICE_ID"
+mvn clean test "-Ddevice.udid=DEVICE_ID"
 ```
 Replace DEVICE_ID with the actual device UDID.
 
 ### 10.3 Execute Using Command-Line Configuration
 ```bash
-mvn clean test "-Dplatform=Android" "-Dexecution.target=local" "-Dudid=DEVICE_ID" "-Dparallel.enabled=false" "-Dthread.count=1" "-Dretry.count=1"
+mvn clean test "-Dplatform=Android" "-Dexecution.target=local" "-Ddevice.udid=DEVICE_ID" "-Dparallel.enabled=false" "-Dthread.count=1" "-Dretry.count=1"
 ```
 This command executes the scenarios sequentially on the selected Android device.
 The configuration file does not need to be modified for each execution.
@@ -277,7 +277,7 @@ The configuration file does not need to be modified for each execution.
 Cucumber tags are used to execute selected scenarios.
 Run only smoke tests:
 ```bash
-mvn clean test "-Dcucumber.filter.tags=@smoke"
+mvn clean test "-Ddevice.udid=DEVICE_ID" "-Dcucumber.filter.tags=@login"
 ```
 
 Run only Login tests:
@@ -287,7 +287,7 @@ mvn clean test "-Dcucumber.filter.tags=@login"
 
 Run Login tests on a specific device:
 ```bash
-mvn clean test "-Dudid=DEVICE_ID" "-Dcucumber.filter.tags=@login"
+mvn clean test "-Ddevice.udid=DEVICE_ID" "-Dcucumber.filter.tags=@login"
 ```
 
 Multiple tags can also be combined:
@@ -561,16 +561,16 @@ Run the pipeline once to load the build parameters if required.
 
 ### 22.3 Jenkins Build Parameters
 
-| Parameter | Description |
-|---|---|
-| PLATFORM | Android or iOS |
-| EXECUTION_TARGET | Local or cloud |
-| TEST_TAGS | Cucumber tag expression |
-| PARALLEL_ENABLED | Enables parallel execution |
-| THREAD_COUNT | Number of execution threads |
-| DEVICE_UDID | Device UDID for sequential execution |
-| DEVICE_UDIDS | Device UDIDs for parallel execution |
-| RETRY_COUNT | Number of retry attempts |
+| Parameter | Description                                         |
+|---|-----------------------------------------------------|
+| PLATFORM | Android or iOS                                      |
+| EXECUTION_TARGET | Local or cloud                                      |
+| TEST_TAGS | Cucumber tag expression                             |
+| PARALLEL_ENABLED | Enables parallel execution                          |
+| THREAD_COUNT | Number of execution threads                         |
+| DEVICE_UDID | Device UDID for sequential Android or iOS execution |
+| DEVICE_UDIDS | Device UDIDs for parallel execution                 |
+| RETRY_COUNT | Number of retry attempts                            |
 
 ### 22.4 Sequential Execution
 
@@ -677,11 +677,11 @@ The following configuration properties are available for iOS:
 
 ```properties
 ios.device.name=
-ios.device.udid=auto
 ios.platform.version=
 ios.automation.name=XCUITest
 ios.app.path=
 ios.bundle.id=
+ios.wda.local.port=8100
 ```
 
 Local iOS execution requires:

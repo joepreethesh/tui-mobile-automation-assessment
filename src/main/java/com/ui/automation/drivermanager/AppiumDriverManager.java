@@ -89,7 +89,7 @@ public class AppiumDriverManager {
                 LOGGER.info("Parallel execution on device: {} | System port: {}", device.udid(), device.systemPort());
 
             } else {
-                String udid = getDeviceUdid("device.udid");
+                String udid = getDeviceUdid();
                 if (!udid.isBlank()) {
                     options.setUdid(udid);
                     LOGGER.info("Executing on device UDID: {}", udid);
@@ -133,7 +133,7 @@ public class AppiumDriverManager {
 
             String appPath = ConfigReader.get("ios.app.path");
             String bundleId = ConfigReader.get("ios.bundle.id");
-            String udid = getDeviceUdid("ios.device.udid");
+            String udid = getDeviceUdid();
 
             if (udid.isBlank() || "auto".equalsIgnoreCase(udid)) {
                 options.setUdid("auto");
@@ -162,12 +162,8 @@ public class AppiumDriverManager {
     }
 
     // 4. Get device UDID
-    private static String getDeviceUdid(String configKey) {
-        String udid = System.getProperty("udid");
-        if (udid == null || udid.isBlank()) {
-            udid = ConfigReader.get(configKey);
-        }
-        return udid.trim();
+    private static String getDeviceUdid() {
+        return ConfigReader.get("device.udid");
     }
 
     // 5. Get Appium server URL
