@@ -1,508 +1,526 @@
-2026-11-30 12:30:29.122 [main] INFO  ConfigReader - Loading framework configuration
-2026-11-30 12:30:29.126 [main] DEBUG ConfigReader - Using system property override for key: thread.count
-2026-11-30 12:30:29.126 [main] DEBUG ConfigReader - Using system property override for key: parallel.enabled
-2026-11-30 12:30:29.269 [TestNG-PoolService-2] INFO  Hooks - ========================================
-2026-11-30 12:30:29.269 [TestNG-PoolService-1] INFO  Hooks - ========================================
-2026-11-30 12:30:29.269 [TestNG-PoolService-2] INFO  Hooks - Starting scenario: Verify app remains on Home screen after suspend and resume
-2026-11-30 12:30:29.273 [TestNG-PoolService-2] INFO  Hooks - ========================================
-2026-11-30 12:30:29.269 [TestNG-PoolService-1] INFO  Hooks - Starting scenario: Verify content is displayed under all Home screen tabs
-2026-11-30 12:30:29.273 [TestNG-PoolService-1] INFO  Hooks - ========================================
-2026-11-30 12:30:29.275 [TestNG-PoolService-2] INFO  AppiumDriverManager - Starting Appium driver initialization
-2026-11-30 12:30:29.275 [TestNG-PoolService-1] INFO  AppiumDriverManager - Starting Appium driver initialization
-2026-11-30 12:30:29.275 [TestNG-PoolService-2] INFO  AppiumDriverManager - Executing on platform: Android
-2026-11-30 12:30:29.275 [TestNG-PoolService-1] INFO  AppiumDriverManager - Executing on platform: Android
-2026-11-30 12:30:29.275 [TestNG-PoolService-2] INFO  AppiumDriverManager - Initializing Android driver
-2026-11-30 12:30:29.275 [TestNG-PoolService-1] INFO  AppiumDriverManager - Initializing Android driver
-2026-11-30 12:30:29.276 [TestNG-PoolService-2] DEBUG AppiumCapability - Configuring Android capabilities
-2026-11-30 12:30:29.276 [TestNG-PoolService-1] DEBUG AppiumCapability - Configuring Android capabilities
-2026-11-30 12:30:29.298 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: device.name
-2026-11-30 12:30:29.298 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: device.name
-2026-11-30 12:30:29.298 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: automation.name
-2026-11-30 12:30:29.298 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: automation.name
-2026-11-30 12:30:29.298 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.noReset
-2026-11-30 12:30:29.299 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.noReset
-2026-11-30 12:30:29.299 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.fullReset
-2026-11-30 12:30:29.299 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.fullReset
-2026-11-30 12:30:29.299 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: new.command.timeout
-2026-11-30 12:30:29.299 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: new.command.timeout
-2026-11-30 12:30:29.299 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: platform.version
-2026-11-30 12:30:29.299 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: platform.version
-2026-11-30 12:30:29.299 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: execution.target
-2026-11-30 12:30:29.299 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: execution.target
-2026-11-30 12:30:29.300 [TestNG-PoolService-2] INFO  AppiumDriverManager - Execution target: local
-2026-11-30 12:30:29.300 [TestNG-PoolService-1] INFO  AppiumDriverManager - Execution target: local
-2026-11-30 12:30:29.300 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: appium.server.url
-2026-11-30 12:30:29.300 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: appium.server.url
-2026-11-30 12:30:29.300 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: execution.target
-2026-11-30 12:30:29.300 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: execution.target
-2026-11-30 12:30:29.300 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.path
-2026-11-30 12:30:29.300 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.path
-2026-11-30 12:30:29.301 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.package
-2026-11-30 12:30:29.301 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.package
-2026-11-30 12:30:29.301 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.activity
-2026-11-30 12:30:29.301 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.activity
-2026-11-30 12:30:29.301 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: parallel.enabled
-2026-11-30 12:30:29.301 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: parallel.enabled
-2026-11-30 12:30:29.302 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: device.udids
-2026-11-30 12:30:29.303 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: android.system.port
-2026-11-30 12:30:29.303 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: thread.count
-2026-11-30 12:30:29.304 [TestNG-PoolService-2] INFO  DeviceManager - Configured device: RZGL52Z4MDY | System port: 8200
-2026-11-30 12:30:29.304 [TestNG-PoolService-2] INFO  DeviceManager - Configured device: emulator-5554 | System port: 8201
-2026-11-30 12:30:29.304 [TestNG-PoolService-2] INFO  DeviceManager - Device pool initialized with 2 devices
-2026-11-30 12:30:29.309 [TestNG-PoolService-2] INFO  DeviceManager - Device allocated: RZGL52Z4MDY | System port: 8200
-2026-11-30 12:30:29.309 [TestNG-PoolService-1] INFO  DeviceManager - Device allocated: emulator-5554 | System port: 8201
-2026-11-30 12:30:29.309 [TestNG-PoolService-2] INFO  AppiumDriverManager - Parallel execution on device: RZGL52Z4MDY | System port: 8200
-2026-11-30 12:30:29.310 [TestNG-PoolService-1] INFO  AppiumDriverManager - Parallel execution on device: emulator-5554 | System port: 8201
-2026-11-30 12:30:29.310 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.path
-2026-11-30 12:30:29.310 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.path
-2026-11-30 12:30:29.310 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Application path: C:\Users\Public\tui-mobile-automation-assessment\apps\TUIChallengeApp.apk
-2026-11-30 12:30:29.310 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Application path: C:\Users\Public\tui-mobile-automation-assessment\apps\TUIChallengeApp.apk
-2026-11-30 12:30:29.310 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Connecting to Appium server
-2026-11-30 12:30:29.310 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Connecting to Appium server
-2026-11-30 12:30:38.837 [TestNG-PoolService-1] INFO  AppiumDriverManager - Appium driver initialized successfully
-2026-11-30 12:30:38.838 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Appium session ID: 529f304e-559a-462d-8ff9-736b1547a555
-2026-11-30 12:30:38.852 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:30:39.202 [TestNG-PoolService-2] INFO  AppiumDriverManager - Appium driver initialized successfully
-2026-11-30 12:30:39.202 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Appium session ID: 4622288b-cd6f-4f64-8a16-2ffcb7bd8881
-2026-11-30 12:30:39.204 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:30:40.283 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:30:40.394 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:30:40.743 [TestNG-PoolService-2] INFO  LoginPage - Verifying Login screen
-2026-11-30 12:30:40.744 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:30:40.744 [TestNG-PoolService-1] INFO  LoginPage - Verifying Login screen
-2026-11-30 12:30:40.744 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
-2026-11-30 12:30:41.483 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:30:41.484 [TestNG-PoolService-2] DEBUG LoginPage - Login screen displayed: true
-2026-11-30 12:30:41.486 [TestNG-PoolService-2] INFO  LoginSteps - Application launched and Login screen verified successfully
-2026-11-30 12:30:41.488 [TestNG-PoolService-2] INFO  TestDataSteps - Loading test data for source: login
-2026-11-30 12:30:41.508 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
-2026-11-30 12:30:41.508 [TestNG-PoolService-1] DEBUG LoginPage - Login screen displayed: true
-2026-11-30 12:30:41.508 [TestNG-PoolService-1] INFO  LoginSteps - Application launched and Login screen verified successfully
-2026-11-30 12:30:41.509 [TestNG-PoolService-1] INFO  TestDataSteps - Loading test data for source: login
-2026-11-30 12:30:41.614 [TestNG-PoolService-2] DEBUG TestDataReader - Requested criteria: [valid username, valid password, valid date]
-2026-11-30 12:30:41.614 [TestNG-PoolService-1] DEBUG TestDataReader - Requested criteria: [valid username, valid password, valid date]
-2026-11-30 12:30:41.628 [TestNG-PoolService-1] DEBUG TestDataReader - Reading test data file: testdata/login.json
-2026-11-30 12:30:41.628 [TestNG-PoolService-2] DEBUG TestDataReader - Reading test data file: testdata/login.json
-2026-11-30 12:30:41.629 [TestNG-PoolService-1] DEBUG TestDataReader - Number of matching records: 1
-2026-11-30 12:30:41.629 [TestNG-PoolService-1] DEBUG TestDataReader - Test data record selected successfully
-2026-11-30 12:30:41.630 [TestNG-PoolService-1] DEBUG ScenarioContext - Test data stored in scenario context
-2026-11-30 12:30:41.630 [TestNG-PoolService-1] INFO  TestDataSteps - Test data loaded successfully for source: login
-2026-11-30 12:30:41.630 [TestNG-PoolService-2] DEBUG TestDataReader - Number of matching records: 1
-2026-11-30 12:30:41.630 [TestNG-PoolService-2] DEBUG TestDataReader - Test data record selected successfully
-2026-11-30 12:30:41.630 [TestNG-PoolService-2] DEBUG ScenarioContext - Test data stored in scenario context
-2026-11-30 12:30:41.630 [TestNG-PoolService-2] INFO  TestDataSteps - Test data loaded successfully for source: login
-2026-11-30 12:30:41.632 [TestNG-PoolService-2] INFO  LoginPage - Performing login operation
-2026-11-30 12:30:41.632 [TestNG-PoolService-2] INFO  LoginPage - Entering login details
-2026-11-30 12:30:41.632 [TestNG-PoolService-2] INFO  LoginPage - Entering username
-2026-11-30 12:30:41.633 [TestNG-PoolService-2] DEBUG BasePage - Entering text into element
-2026-11-30 12:30:41.633 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:41.632 [TestNG-PoolService-1] INFO  LoginPage - Performing login operation
-2026-11-30 12:30:41.633 [TestNG-PoolService-1] INFO  LoginPage - Entering login details
-2026-11-30 12:30:41.633 [TestNG-PoolService-1] INFO  LoginPage - Entering username
-2026-11-30 12:30:41.633 [TestNG-PoolService-1] DEBUG BasePage - Entering text into element
-2026-11-30 12:30:41.633 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:41.912 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:41.912 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to receive focus
-2026-11-30 12:30:43.267 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:43.268 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to receive focus
-2026-11-30 12:30:44.720 [TestNG-PoolService-2] DEBUG BasePage - Text entered successfully
-2026-11-30 12:30:44.721 [TestNG-PoolService-2] INFO  LoginPage - Entering password
-2026-11-30 12:30:44.721 [TestNG-PoolService-2] DEBUG BasePage - Entering text into element
-2026-11-30 12:30:44.722 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:44.847 [TestNG-PoolService-1] DEBUG BasePage - Text entered successfully
-2026-11-30 12:30:44.848 [TestNG-PoolService-1] INFO  LoginPage - Entering password
-2026-11-30 12:30:44.848 [TestNG-PoolService-1] DEBUG BasePage - Entering text into element
-2026-11-30 12:30:44.848 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:45.014 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:45.014 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to receive focus
-2026-11-30 12:30:46.315 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:46.315 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to receive focus
-2026-11-30 12:30:46.613 [TestNG-PoolService-2] DEBUG BasePage - Text entered successfully
-2026-11-30 12:30:46.613 [TestNG-PoolService-2] INFO  LoginPage - Entering date of birth
-2026-11-30 12:30:46.613 [TestNG-PoolService-2] DEBUG LoginPage - Opening date picker
-2026-11-30 12:30:46.613 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:47.813 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:47.813 [TestNG-PoolService-2] DEBUG LoginPage - Switching to date text input mode
-2026-11-30 12:30:47.813 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:48.765 [TestNG-PoolService-1] DEBUG BasePage - Text entered successfully
-2026-11-30 12:30:48.765 [TestNG-PoolService-1] INFO  LoginPage - Entering date of birth
-2026-11-30 12:30:48.766 [TestNG-PoolService-1] DEBUG LoginPage - Opening date picker
-2026-11-30 12:30:48.766 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:49.787 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:49.788 [TestNG-PoolService-2] DEBUG LoginPage - Entering date into date input field
-2026-11-30 12:30:49.788 [TestNG-PoolService-2] DEBUG BasePage - Entering text into element
-2026-11-30 12:30:49.788 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:50.464 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:50.464 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to receive focus
-2026-11-30 12:30:51.352 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:51.352 [TestNG-PoolService-1] DEBUG LoginPage - Switching to date text input mode
-2026-11-30 12:30:51.353 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:52.967 [TestNG-PoolService-2] DEBUG BasePage - Text entered successfully
-2026-11-30 12:30:52.968 [TestNG-PoolService-2] DEBUG LoginPage - Confirming date selection
-2026-11-30 12:30:52.968 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:52.988 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:52.988 [TestNG-PoolService-1] DEBUG LoginPage - Entering date into date input field
-2026-11-30 12:30:52.988 [TestNG-PoolService-1] DEBUG BasePage - Entering text into element
-2026-11-30 12:30:52.988 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:53.577 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:53.577 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to receive focus
-2026-11-30 12:30:53.868 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:53.868 [TestNG-PoolService-2] INFO  LoginPage - Clicking Submit button
-2026-11-30 12:30:53.868 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:54.830 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:54.831 [TestNG-PoolService-2] INFO  LoginSteps - Verifying expected screen: Home
-2026-11-30 12:30:54.831 [TestNG-PoolService-2] INFO  HomePage - Verifying Home screen
-2026-11-30 12:30:54.831 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:30:54.947 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:30:54.947 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:30:55.020 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:30:55.020 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:30:55.097 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:30:55.098 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:30:55.253 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:30:55.253 [TestNG-PoolService-2] DEBUG HomePage - Home screen displayed: true
-2026-11-30 12:30:55.253 [TestNG-PoolService-2] INFO  LoginSteps - Expected Home screen verified successfully
-2026-11-30 12:30:55.255 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:30:55.512 [TestNG-PoolService-2] INFO  BasePage - Sending application to background for 5 seconds
-2026-11-30 12:30:56.316 [TestNG-PoolService-1] DEBUG BasePage - Text entered successfully
-2026-11-30 12:30:56.316 [TestNG-PoolService-1] DEBUG LoginPage - Confirming date selection
-2026-11-30 12:30:56.316 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:58.007 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:58.008 [TestNG-PoolService-1] INFO  LoginPage - Clicking Submit button
-2026-11-30 12:30:58.008 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:30:58.932 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:30:58.932 [TestNG-PoolService-1] INFO  LoginSteps - Verifying expected screen: Home
-2026-11-30 12:30:58.932 [TestNG-PoolService-1] INFO  HomePage - Verifying Home screen
-2026-11-30 12:30:58.933 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
-2026-11-30 12:30:59.056 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
-2026-11-30 12:30:59.056 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
-2026-11-30 12:30:59.192 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
-2026-11-30 12:30:59.193 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
-2026-11-30 12:30:59.301 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
-2026-11-30 12:30:59.302 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
-2026-11-30 12:30:59.402 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
-2026-11-30 12:30:59.403 [TestNG-PoolService-1] DEBUG HomePage - Home screen displayed: true
-2026-11-30 12:30:59.403 [TestNG-PoolService-1] INFO  LoginSteps - Expected Home screen verified successfully
-2026-11-30 12:30:59.403 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:30:59.634 [TestNG-PoolService-1] INFO  HomeSteps - Verifying content under tabs: [All, Hotels, Holidays]
-2026-11-30 12:30:59.635 [TestNG-PoolService-1] INFO  HomePage - Selecting All tab
-2026-11-30 12:30:59.784 [TestNG-PoolService-1] DEBUG HomePage - All tab is already selected
-2026-11-30 12:30:59.784 [TestNG-PoolService-1] DEBUG HomePage - Verifying whether All tab is selected
-2026-11-30 12:31:00.032 [TestNG-PoolService-1] DEBUG HomePage - All tab selected: true
-2026-11-30 12:31:00.035 [TestNG-PoolService-1] INFO  HomeSteps - All tab selection verified successfully
-2026-11-30 12:31:00.035 [TestNG-PoolService-1] DEBUG HomePage - Checking content card visibility
-2026-11-30 12:31:00.890 [TestNG-PoolService-1] DEBUG HomePage - Content cards are visible
-2026-11-30 12:31:00.891 [TestNG-PoolService-1] INFO  HomeSteps - Content visibility verified under All tab
-2026-11-30 12:31:00.891 [TestNG-PoolService-1] INFO  HomePage - Selecting Hotels tab
-2026-11-30 12:31:00.939 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:31:01.101 [TestNG-PoolService-2] INFO  BasePage - Application resumed from background
-2026-11-30 12:31:01.102 [TestNG-PoolService-2] INFO  HomePage - Verifying Home screen
-2026-11-30 12:31:01.102 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:01.189 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:31:01.189 [TestNG-PoolService-1] DEBUG HomePage - Verifying whether Hotels tab is selected
-2026-11-30 12:31:01.282 [TestNG-PoolService-1] DEBUG HomePage - Hotels tab selected: true
-2026-11-30 12:31:01.282 [TestNG-PoolService-1] INFO  HomeSteps - Hotels tab selection verified successfully
-2026-11-30 12:31:01.282 [TestNG-PoolService-1] DEBUG HomePage - Checking content card visibility
-2026-11-30 12:31:01.642 [TestNG-PoolService-1] DEBUG HomePage - Content cards are visible
-2026-11-30 12:31:01.642 [TestNG-PoolService-1] INFO  HomeSteps - Content visibility verified under Hotels tab
-2026-11-30 12:31:01.642 [TestNG-PoolService-1] INFO  HomePage - Selecting Holidays tab
-2026-11-30 12:31:01.714 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:31:02.091 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:02.091 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:02.168 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:02.168 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:02.234 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:02.234 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:02.327 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:02.327 [TestNG-PoolService-2] DEBUG HomePage - Home screen displayed: true
-2026-11-30 12:31:02.328 [TestNG-PoolService-2] INFO  HomeSteps - Home screen verification successful
-2026-11-30 12:31:02.332 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: screenshot.on.success
-2026-11-30 12:31:02.332 [TestNG-PoolService-2] INFO  Hooks - Capturing Success screenshot
-2026-11-30 12:31:02.453 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:31:02.453 [TestNG-PoolService-1] DEBUG HomePage - Verifying whether Holidays tab is selected
-2026-11-30 12:31:02.517 [TestNG-PoolService-1] DEBUG HomePage - Holidays tab selected: true
-2026-11-30 12:31:02.517 [TestNG-PoolService-1] INFO  HomeSteps - Holidays tab selection verified successfully
-2026-11-30 12:31:02.517 [TestNG-PoolService-1] DEBUG HomePage - Checking content card visibility
-2026-11-30 12:31:02.686 [TestNG-PoolService-1] DEBUG HomePage - Content cards are visible
-2026-11-30 12:31:02.687 [TestNG-PoolService-1] INFO  HomeSteps - Content visibility verified under Holidays tab
-2026-11-30 12:31:02.687 [TestNG-PoolService-1] INFO  HomeSteps - Content visibility verified under all specified tabs
-2026-11-30 12:31:02.687 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: screenshot.on.success
-2026-11-30 12:31:02.687 [TestNG-PoolService-1] INFO  Hooks - Capturing Success screenshot
-2026-11-30 12:31:04.095 [TestNG-PoolService-1] INFO  Hooks - Success screenshot attached successfully
-2026-11-30 12:31:04.114 [TestNG-PoolService-1] INFO  Hooks - Screenshot saved: target\screenshots\success\Verify_content_is_displayed_under_all_Home_screen_tabs_76c14370-b8d2-4f93-aebc-7a93e610e13b.png
-2026-11-30 12:31:04.114 [TestNG-PoolService-1] INFO  AppiumDriverManager - Terminating Appium driver
-2026-11-30 12:31:04.227 [TestNG-PoolService-2] INFO  Hooks - Success screenshot attached successfully
-2026-11-30 12:31:04.241 [TestNG-PoolService-2] INFO  Hooks - Screenshot saved: target\screenshots\success\Verify_app_remains_on_Home_screen_after_suspend_and_resume_88542425-1065-493a-8de8-43ed5f1d9438.png
-2026-11-30 12:31:04.241 [TestNG-PoolService-2] INFO  AppiumDriverManager - Terminating Appium driver
-2026-11-30 12:31:04.852 [TestNG-PoolService-1] INFO  AppiumDriverManager - Appium driver terminated successfully
-2026-11-30 12:31:04.852 [TestNG-PoolService-1] INFO  DeviceManager - Device released: emulator-5554 | System port: 8201
-2026-11-30 12:31:04.853 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Driver removed from ThreadLocal
-2026-11-30 12:31:04.853 [TestNG-PoolService-1] INFO  Hooks - Scenario: Verify content is displayed under all Home screen tabs
-2026-11-30 12:31:04.853 [TestNG-PoolService-1] INFO  Hooks - Scenario status: PASSED
-2026-11-30 12:31:04.853 [TestNG-PoolService-1] INFO  Hooks - ========================================
-2026-11-30 12:31:04.865 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: retry.count
-2026-11-30 12:31:04.881 [TestNG-PoolService-1] INFO  Hooks - ========================================
-2026-11-30 12:31:04.881 [TestNG-PoolService-1] INFO  Hooks - Starting scenario: Verify Home screen is displayed on logging in with valid credentials
-2026-11-30 12:31:04.881 [TestNG-PoolService-1] INFO  Hooks - ========================================
-2026-11-30 12:31:04.882 [TestNG-PoolService-1] INFO  AppiumDriverManager - Starting Appium driver initialization
-2026-11-30 12:31:04.882 [TestNG-PoolService-1] INFO  AppiumDriverManager - Executing on platform: Android
-2026-11-30 12:31:04.882 [TestNG-PoolService-1] INFO  AppiumDriverManager - Initializing Android driver
-2026-11-30 12:31:04.882 [TestNG-PoolService-1] DEBUG AppiumCapability - Configuring Android capabilities
-2026-11-30 12:31:04.882 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: device.name
-2026-11-30 12:31:04.883 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: automation.name
-2026-11-30 12:31:04.883 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.noReset
-2026-11-30 12:31:04.883 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.fullReset
-2026-11-30 12:31:04.883 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: new.command.timeout
-2026-11-30 12:31:04.884 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: platform.version
-2026-11-30 12:31:04.884 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: execution.target
-2026-11-30 12:31:04.884 [TestNG-PoolService-1] INFO  AppiumDriverManager - Execution target: local
-2026-11-30 12:31:04.884 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: appium.server.url
-2026-11-30 12:31:04.884 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: execution.target
-2026-11-30 12:31:04.885 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.path
-2026-11-30 12:31:04.885 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.package
-2026-11-30 12:31:04.885 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.activity
-2026-11-30 12:31:04.885 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: parallel.enabled
-2026-11-30 12:31:04.885 [TestNG-PoolService-1] INFO  DeviceManager - Device allocated: emulator-5554 | System port: 8201
-2026-11-30 12:31:04.886 [TestNG-PoolService-1] INFO  AppiumDriverManager - Parallel execution on device: emulator-5554 | System port: 8201
-2026-11-30 12:31:04.886 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.path
-2026-11-30 12:31:04.886 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Application path: C:\Users\Public\tui-mobile-automation-assessment\apps\TUIChallengeApp.apk
-2026-11-30 12:31:04.887 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Connecting to Appium server
-2026-11-30 12:31:04.944 [TestNG-PoolService-2] INFO  AppiumDriverManager - Appium driver terminated successfully
-2026-11-30 12:31:04.944 [TestNG-PoolService-2] INFO  DeviceManager - Device released: RZGL52Z4MDY | System port: 8200
-2026-11-30 12:31:04.945 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Driver removed from ThreadLocal
-2026-11-30 12:31:04.945 [TestNG-PoolService-2] INFO  Hooks - Scenario: Verify app remains on Home screen after suspend and resume
-2026-11-30 12:31:04.945 [TestNG-PoolService-2] INFO  Hooks - Scenario status: PASSED
-2026-11-30 12:31:04.946 [TestNG-PoolService-2] INFO  Hooks - ========================================
-2026-11-30 12:31:04.947 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: retry.count
-2026-11-30 12:31:04.956 [TestNG-PoolService-2] INFO  Hooks - ========================================
-2026-11-30 12:31:04.956 [TestNG-PoolService-2] INFO  Hooks - Starting scenario: Verify validation error when submitting empty login fields
-2026-11-30 12:31:04.956 [TestNG-PoolService-2] INFO  Hooks - ========================================
-2026-11-30 12:31:04.956 [TestNG-PoolService-2] INFO  AppiumDriverManager - Starting Appium driver initialization
-2026-11-30 12:31:04.956 [TestNG-PoolService-2] INFO  AppiumDriverManager - Executing on platform: Android
-2026-11-30 12:31:04.957 [TestNG-PoolService-2] INFO  AppiumDriverManager - Initializing Android driver
-2026-11-30 12:31:04.957 [TestNG-PoolService-2] DEBUG AppiumCapability - Configuring Android capabilities
-2026-11-30 12:31:04.957 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: device.name
-2026-11-30 12:31:04.957 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: automation.name
-2026-11-30 12:31:04.957 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.noReset
-2026-11-30 12:31:04.957 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.fullReset
-2026-11-30 12:31:04.957 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: new.command.timeout
-2026-11-30 12:31:04.957 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: platform.version
-2026-11-30 12:31:04.959 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: execution.target
-2026-11-30 12:31:04.959 [TestNG-PoolService-2] INFO  AppiumDriverManager - Execution target: local
-2026-11-30 12:31:04.959 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: appium.server.url
-2026-11-30 12:31:04.960 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: execution.target
-2026-11-30 12:31:04.960 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.path
-2026-11-30 12:31:04.960 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.package
-2026-11-30 12:31:04.960 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.activity
-2026-11-30 12:31:04.960 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: parallel.enabled
-2026-11-30 12:31:04.960 [TestNG-PoolService-2] INFO  DeviceManager - Device allocated: RZGL52Z4MDY | System port: 8200
-2026-11-30 12:31:04.960 [TestNG-PoolService-2] INFO  AppiumDriverManager - Parallel execution on device: RZGL52Z4MDY | System port: 8200
-2026-11-30 12:31:04.961 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.path
-2026-11-30 12:31:04.961 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Application path: C:\Users\Public\tui-mobile-automation-assessment\apps\TUIChallengeApp.apk
-2026-11-30 12:31:04.962 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Connecting to Appium server
-2026-11-30 12:31:13.019 [TestNG-PoolService-1] INFO  AppiumDriverManager - Appium driver initialized successfully
-2026-11-30 12:31:13.019 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Appium session ID: f343c883-f8e5-48b8-86b8-14785162fe6c
-2026-11-30 12:31:13.020 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:31:13.068 [TestNG-PoolService-2] INFO  AppiumDriverManager - Appium driver initialized successfully
-2026-11-30 12:31:13.068 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Appium session ID: a8de7758-1ddd-4cc2-9d77-d75aea3bf9be
-2026-11-30 12:31:13.069 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:31:13.412 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:31:13.451 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:31:13.615 [TestNG-PoolService-1] INFO  LoginPage - Verifying Login screen
-2026-11-30 12:31:13.615 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:13.633 [TestNG-PoolService-2] INFO  LoginPage - Verifying Login screen
-2026-11-30 12:31:13.633 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:14.383 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
-2026-11-30 12:31:14.383 [TestNG-PoolService-1] DEBUG LoginPage - Login screen displayed: true
-2026-11-30 12:31:14.383 [TestNG-PoolService-1] INFO  LoginSteps - Application launched and Login screen verified successfully
-2026-11-30 12:31:14.384 [TestNG-PoolService-1] INFO  TestDataSteps - Loading test data for source: login
-2026-11-30 12:31:14.384 [TestNG-PoolService-1] DEBUG TestDataReader - Requested criteria: [valid username, valid password, valid date]
-2026-11-30 12:31:14.385 [TestNG-PoolService-1] DEBUG TestDataReader - Reading test data file: testdata/login.json
-2026-11-30 12:31:14.386 [TestNG-PoolService-1] DEBUG TestDataReader - Number of matching records: 1
-2026-11-30 12:31:14.386 [TestNG-PoolService-1] DEBUG TestDataReader - Test data record selected successfully
-2026-11-30 12:31:14.386 [TestNG-PoolService-1] DEBUG ScenarioContext - Test data stored in scenario context
-2026-11-30 12:31:14.386 [TestNG-PoolService-1] INFO  TestDataSteps - Test data loaded successfully for source: login
-2026-11-30 12:31:14.386 [TestNG-PoolService-1] INFO  LoginPage - Entering login details
-2026-11-30 12:31:14.386 [TestNG-PoolService-1] INFO  LoginPage - Entering username
-2026-11-30 12:31:14.386 [TestNG-PoolService-1] DEBUG BasePage - Entering text into element
-2026-11-30 12:31:14.387 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:31:14.658 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:31:14.658 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to receive focus
-2026-11-30 12:31:15.126 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:15.127 [TestNG-PoolService-2] DEBUG LoginPage - Login screen displayed: true
-2026-11-30 12:31:15.127 [TestNG-PoolService-2] INFO  LoginSteps - Application launched and Login screen verified successfully
-2026-11-30 12:31:15.128 [TestNG-PoolService-2] INFO  TestDataSteps - Loading test data for source: login
-2026-11-30 12:31:15.128 [TestNG-PoolService-2] DEBUG TestDataReader - Requested criteria: [empty username, empty password, empty date]
-2026-11-30 12:31:15.129 [TestNG-PoolService-2] DEBUG TestDataReader - Reading test data file: testdata/login.json
-2026-11-30 12:31:15.132 [TestNG-PoolService-2] DEBUG TestDataReader - Number of matching records: 1
-2026-11-30 12:31:15.132 [TestNG-PoolService-2] DEBUG TestDataReader - Test data record selected successfully
-2026-11-30 12:31:15.132 [TestNG-PoolService-2] DEBUG ScenarioContext - Test data stored in scenario context
-2026-11-30 12:31:15.132 [TestNG-PoolService-2] INFO  TestDataSteps - Test data loaded successfully for source: login
-2026-11-30 12:31:15.133 [TestNG-PoolService-2] INFO  LoginPage - Entering login details
-2026-11-30 12:31:15.133 [TestNG-PoolService-2] DEBUG LoginPage - Username is empty. Skipping username entry
-2026-11-30 12:31:15.133 [TestNG-PoolService-2] DEBUG LoginPage - Password is empty. Skipping password entry
-2026-11-30 12:31:15.133 [TestNG-PoolService-2] DEBUG LoginPage - Date of birth is empty. Skipping date entry
-2026-11-30 12:31:15.133 [TestNG-PoolService-2] INFO  LoginPage - Clicking Submit button
-2026-11-30 12:31:15.133 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:31:16.022 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:31:16.023 [TestNG-PoolService-2] INFO  LoginSteps - Verifying expected login validation messages
-2026-11-30 12:31:16.023 [TestNG-PoolService-2] DEBUG LoginPage - Retrieving username validation message
-2026-11-30 12:31:16.023 [TestNG-PoolService-2] DEBUG BasePage - Retrieving text from element
-2026-11-30 12:31:16.274 [TestNG-PoolService-2] DEBUG BasePage - Element text retrieved successfully
-2026-11-30 12:31:16.275 [TestNG-PoolService-2] INFO  LoginSteps - Username error message verified successfully
-2026-11-30 12:31:16.275 [TestNG-PoolService-2] DEBUG LoginPage - Retrieving password validation message
-2026-11-30 12:31:16.275 [TestNG-PoolService-2] DEBUG BasePage - Retrieving text from element
-2026-11-30 12:31:17.147 [TestNG-PoolService-2] DEBUG BasePage - Element text retrieved successfully
-2026-11-30 12:31:17.148 [TestNG-PoolService-2] INFO  LoginSteps - Password error message verified successfully
-2026-11-30 12:31:17.149 [TestNG-PoolService-2] DEBUG LoginPage - Retrieving date of birth validation message
-2026-11-30 12:31:17.149 [TestNG-PoolService-2] DEBUG BasePage - Retrieving text from element
-2026-11-30 12:31:17.584 [TestNG-PoolService-2] DEBUG BasePage - Element text retrieved successfully
-2026-11-30 12:31:17.584 [TestNG-PoolService-2] INFO  LoginSteps - Date of birth error message verified successfully
-2026-11-30 12:31:17.585 [TestNG-PoolService-2] INFO  LoginSteps - All expected login validation messages verified successfully
-2026-11-30 12:31:17.586 [TestNG-PoolService-2] INFO  LoginSteps - Verifying expected screen: Login
-2026-11-30 12:31:17.588 [TestNG-PoolService-2] INFO  LoginPage - Verifying Login screen
-2026-11-30 12:31:17.589 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:17.755 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:17.755 [TestNG-PoolService-2] DEBUG LoginPage - Login screen displayed: true
-2026-11-30 12:31:17.756 [TestNG-PoolService-2] INFO  LoginSteps - Expected Login screen verified successfully
-2026-11-30 12:31:17.757 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: screenshot.on.success
-2026-11-30 12:31:17.757 [TestNG-PoolService-2] INFO  Hooks - Capturing Success screenshot
-2026-11-30 12:31:18.362 [TestNG-PoolService-2] INFO  Hooks - Success screenshot attached successfully
-2026-11-30 12:31:18.365 [TestNG-PoolService-2] INFO  Hooks - Screenshot saved: target\screenshots\success\Verify_validation_error_when_submitting_empty_login_fields_d259e135-db82-4e43-8fb5-2aefde7c3371.png
-2026-11-30 12:31:18.365 [TestNG-PoolService-2] INFO  AppiumDriverManager - Terminating Appium driver
-2026-11-30 12:31:19.252 [TestNG-PoolService-2] INFO  AppiumDriverManager - Appium driver terminated successfully
-2026-11-30 12:31:19.253 [TestNG-PoolService-2] INFO  DeviceManager - Device released: RZGL52Z4MDY | System port: 8200
-2026-11-30 12:31:19.253 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Driver removed from ThreadLocal
-2026-11-30 12:31:19.253 [TestNG-PoolService-2] INFO  Hooks - Scenario: Verify validation error when submitting empty login fields
-2026-11-30 12:31:19.253 [TestNG-PoolService-2] INFO  Hooks - Scenario status: PASSED
-2026-11-30 12:31:19.254 [TestNG-PoolService-2] INFO  Hooks - ========================================
-2026-11-30 12:31:19.255 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: retry.count
-2026-11-30 12:31:19.265 [TestNG-PoolService-2] INFO  Hooks - ========================================
-2026-11-30 12:31:19.265 [TestNG-PoolService-2] INFO  Hooks - Starting scenario: Verify the UI elements in the Login screen
-2026-11-30 12:31:19.265 [TestNG-PoolService-2] INFO  Hooks - ========================================
-2026-11-30 12:31:19.265 [TestNG-PoolService-2] INFO  AppiumDriverManager - Starting Appium driver initialization
-2026-11-30 12:31:19.266 [TestNG-PoolService-2] INFO  AppiumDriverManager - Executing on platform: Android
-2026-11-30 12:31:19.266 [TestNG-PoolService-2] INFO  AppiumDriverManager - Initializing Android driver
-2026-11-30 12:31:19.266 [TestNG-PoolService-2] DEBUG AppiumCapability - Configuring Android capabilities
-2026-11-30 12:31:19.266 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: device.name
-2026-11-30 12:31:19.266 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: automation.name
-2026-11-30 12:31:19.266 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.noReset
-2026-11-30 12:31:19.267 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.fullReset
-2026-11-30 12:31:19.267 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: new.command.timeout
-2026-11-30 12:31:19.267 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: platform.version
-2026-11-30 12:31:19.267 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: execution.target
-2026-11-30 12:31:19.267 [TestNG-PoolService-2] INFO  AppiumDriverManager - Execution target: local
-2026-11-30 12:31:19.267 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: appium.server.url
-2026-11-30 12:31:19.267 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: execution.target
-2026-11-30 12:31:19.267 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.path
-2026-11-30 12:31:19.267 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.package
-2026-11-30 12:31:19.268 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.activity
-2026-11-30 12:31:19.268 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: parallel.enabled
-2026-11-30 12:31:19.268 [TestNG-PoolService-2] INFO  DeviceManager - Device allocated: RZGL52Z4MDY | System port: 8200
-2026-11-30 12:31:19.268 [TestNG-PoolService-2] INFO  AppiumDriverManager - Parallel execution on device: RZGL52Z4MDY | System port: 8200
-2026-11-30 12:31:19.268 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.path
-2026-11-30 12:31:19.268 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Application path: C:\Users\Public\tui-mobile-automation-assessment\apps\TUIChallengeApp.apk
-2026-11-30 12:31:19.269 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Connecting to Appium server
-2026-11-30 12:31:20.286 [TestNG-PoolService-1] DEBUG BasePage - Text entered successfully
-2026-11-30 12:31:20.286 [TestNG-PoolService-1] INFO  LoginPage - Entering password
-2026-11-30 12:31:20.286 [TestNG-PoolService-1] DEBUG BasePage - Entering text into element
-2026-11-30 12:31:20.286 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:31:22.688 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:31:22.688 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to receive focus
-2026-11-30 12:31:25.561 [TestNG-PoolService-1] DEBUG BasePage - Text entered successfully
-2026-11-30 12:31:25.561 [TestNG-PoolService-1] INFO  LoginPage - Entering date of birth
-2026-11-30 12:31:25.561 [TestNG-PoolService-1] DEBUG LoginPage - Opening date picker
-2026-11-30 12:31:25.561 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:31:26.228 [TestNG-PoolService-2] INFO  AppiumDriverManager - Appium driver initialized successfully
-2026-11-30 12:31:26.228 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Appium session ID: d15b3831-c253-4066-bdf6-14ca61eb8d58
-2026-11-30 12:31:26.230 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:31:26.504 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
-2026-11-30 12:31:26.658 [TestNG-PoolService-2] INFO  LoginPage - Verifying Login screen
-2026-11-30 12:31:26.658 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:27.460 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:27.460 [TestNG-PoolService-2] DEBUG LoginPage - Login screen displayed: true
-2026-11-30 12:31:27.460 [TestNG-PoolService-2] INFO  LoginSteps - Application launched and Login screen verified successfully
-2026-11-30 12:31:27.461 [TestNG-PoolService-2] INFO  LoginSteps - Verifying Login screen UI elements: [Username text field, Password text field, Date of birth text field, Eye button, Calendar icon, Submit button]
-2026-11-30 12:31:27.461 [TestNG-PoolService-2] DEBUG LoginPage - Checking visibility of UI element: Username text field
-2026-11-30 12:31:27.461 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:27.546 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:27.546 [TestNG-PoolService-2] DEBUG LoginPage - UI element 'Username text field' displayed: true
-2026-11-30 12:31:27.546 [TestNG-PoolService-2] INFO  LoginSteps - Verified UI element: Username text field
-2026-11-30 12:31:27.548 [TestNG-PoolService-2] DEBUG LoginPage - Checking visibility of UI element: Password text field
-2026-11-30 12:31:27.548 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:27.629 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:27.629 [TestNG-PoolService-2] DEBUG LoginPage - UI element 'Password text field' displayed: true
-2026-11-30 12:31:27.629 [TestNG-PoolService-2] INFO  LoginSteps - Verified UI element: Password text field
-2026-11-30 12:31:27.630 [TestNG-PoolService-2] DEBUG LoginPage - Checking visibility of UI element: Date of birth text field
-2026-11-30 12:31:27.630 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:27.696 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:27.696 [TestNG-PoolService-2] DEBUG LoginPage - UI element 'Date of birth text field' displayed: true
-2026-11-30 12:31:27.696 [TestNG-PoolService-2] INFO  LoginSteps - Verified UI element: Date of birth text field
-2026-11-30 12:31:27.696 [TestNG-PoolService-2] DEBUG LoginPage - Checking visibility of UI element: Eye button
-2026-11-30 12:31:27.696 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:27.771 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:27.771 [TestNG-PoolService-2] DEBUG LoginPage - UI element 'Eye button' displayed: true
-2026-11-30 12:31:27.771 [TestNG-PoolService-2] INFO  LoginSteps - Verified UI element: Eye button
-2026-11-30 12:31:27.771 [TestNG-PoolService-2] DEBUG LoginPage - Checking visibility of UI element: Calendar icon
-2026-11-30 12:31:27.771 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:27.834 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:27.835 [TestNG-PoolService-2] DEBUG LoginPage - UI element 'Calendar icon' displayed: true
-2026-11-30 12:31:27.835 [TestNG-PoolService-2] INFO  LoginSteps - Verified UI element: Calendar icon
-2026-11-30 12:31:27.835 [TestNG-PoolService-2] DEBUG LoginPage - Checking visibility of UI element: Submit button
-2026-11-30 12:31:27.835 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:27.917 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
-2026-11-30 12:31:27.918 [TestNG-PoolService-2] DEBUG LoginPage - UI element 'Submit button' displayed: true
-2026-11-30 12:31:27.918 [TestNG-PoolService-2] INFO  LoginSteps - Verified UI element: Submit button
-2026-11-30 12:31:27.918 [TestNG-PoolService-2] INFO  LoginSteps - All specified Login screen UI elements verified successfully
-2026-11-30 12:31:27.918 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: screenshot.on.success
-2026-11-30 12:31:27.918 [TestNG-PoolService-2] INFO  Hooks - Capturing Success screenshot
-2026-11-30 12:31:27.957 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:31:27.957 [TestNG-PoolService-1] DEBUG LoginPage - Switching to date text input mode
-2026-11-30 12:31:27.957 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:31:28.366 [TestNG-PoolService-2] INFO  Hooks - Success screenshot attached successfully
-2026-11-30 12:31:28.367 [TestNG-PoolService-2] INFO  Hooks - Screenshot saved: target\screenshots\success\Verify_the_UI_elements_in_the_Login_screen_4b142584-30f0-4e59-8620-ab3ba06e8982.png
-2026-11-30 12:31:28.367 [TestNG-PoolService-2] INFO  AppiumDriverManager - Terminating Appium driver
-2026-11-30 12:31:28.937 [TestNG-PoolService-2] INFO  AppiumDriverManager - Appium driver terminated successfully
-2026-11-30 12:31:28.937 [TestNG-PoolService-2] INFO  DeviceManager - Device released: RZGL52Z4MDY | System port: 8200
-2026-11-30 12:31:28.937 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Driver removed from ThreadLocal
-2026-11-30 12:31:28.937 [TestNG-PoolService-2] INFO  Hooks - Scenario: Verify the UI elements in the Login screen
-2026-11-30 12:31:28.937 [TestNG-PoolService-2] INFO  Hooks - Scenario status: PASSED
-2026-11-30 12:31:28.938 [TestNG-PoolService-2] INFO  Hooks - ========================================
-2026-11-30 12:31:28.938 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: retry.count
-2026-11-30 12:31:29.680 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:31:29.680 [TestNG-PoolService-1] DEBUG LoginPage - Entering date into date input field
-2026-11-30 12:31:29.680 [TestNG-PoolService-1] DEBUG BasePage - Entering text into element
-2026-11-30 12:31:29.680 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:31:30.165 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:31:30.166 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to receive focus
-2026-11-30 12:31:32.747 [TestNG-PoolService-1] DEBUG BasePage - Text entered successfully
-2026-11-30 12:31:32.747 [TestNG-PoolService-1] DEBUG LoginPage - Confirming date selection
-2026-11-30 12:31:32.747 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:31:34.505 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:31:34.505 [TestNG-PoolService-1] INFO  LoginPage - Clicking Submit button
-2026-11-30 12:31:34.505 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
-2026-11-30 12:31:35.414 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
-2026-11-30 12:31:35.415 [TestNG-PoolService-1] INFO  LoginSteps - Verifying expected screen: Home
-2026-11-30 12:31:35.415 [TestNG-PoolService-1] INFO  HomePage - Verifying Home screen
-2026-11-30 12:31:35.415 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:35.554 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
-2026-11-30 12:31:35.554 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:35.695 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
-2026-11-30 12:31:35.695 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:35.840 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
-2026-11-30 12:31:35.840 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
-2026-11-30 12:31:35.993 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
-2026-11-30 12:31:35.994 [TestNG-PoolService-1] DEBUG HomePage - Home screen displayed: true
-2026-11-30 12:31:35.994 [TestNG-PoolService-1] INFO  LoginSteps - Expected Home screen verified successfully
-2026-11-30 12:31:35.994 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: screenshot.on.success
-2026-11-30 12:31:35.994 [TestNG-PoolService-1] INFO  Hooks - Capturing Success screenshot
-2026-11-30 12:31:37.209 [TestNG-PoolService-1] INFO  Hooks - Success screenshot attached successfully
-2026-11-30 12:31:37.216 [TestNG-PoolService-1] INFO  Hooks - Screenshot saved: target\screenshots\success\Verify_Home_screen_is_displayed_on_logging_in_with_valid_credentials_3440f498-511d-43c0-8eac-652c6edbfa3a.png
-2026-11-30 12:31:37.216 [TestNG-PoolService-1] INFO  AppiumDriverManager - Terminating Appium driver
-2026-11-30 12:31:37.763 [TestNG-PoolService-1] INFO  AppiumDriverManager - Appium driver terminated successfully
-2026-11-30 12:31:37.763 [TestNG-PoolService-1] INFO  DeviceManager - Device released: emulator-5554 | System port: 8201
-2026-11-30 12:31:37.763 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Driver removed from ThreadLocal
-2026-11-30 12:31:37.763 [TestNG-PoolService-1] INFO  Hooks - Scenario: Verify Home screen is displayed on logging in with valid credentials
-2026-11-30 12:31:37.763 [TestNG-PoolService-1] INFO  Hooks - Scenario status: PASSED
-2026-11-30 12:31:37.763 [TestNG-PoolService-1] INFO  Hooks - ========================================
-2026-11-30 12:31:37.765 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: retry.count
+2026-12-02 00:11:58.510 [main] INFO  ConfigReader - Loading framework configuration
+2026-12-02 00:11:58.513 [main] DEBUG ConfigReader - Using system property override for key: thread.count
+2026-12-02 00:11:58.514 [main] DEBUG ConfigReader - Using system property override for key: parallel.enabled
+2026-12-02 00:11:58.695 [TestNG-PoolService-1] INFO  Hooks - ========================================
+2026-12-02 00:11:58.695 [TestNG-PoolService-2] INFO  Hooks - ========================================
+2026-12-02 00:11:58.695 [TestNG-PoolService-1] INFO  Hooks - Starting scenario: Verify content is displayed under all Home screen tabs
+2026-12-02 00:11:58.695 [TestNG-PoolService-2] INFO  Hooks - Starting scenario: Verify app remains on Home screen after suspend and resume
+2026-12-02 00:11:58.698 [TestNG-PoolService-1] INFO  Hooks - ========================================
+2026-12-02 00:11:58.698 [TestNG-PoolService-2] INFO  Hooks - ========================================
+2026-12-02 00:11:58.699 [TestNG-PoolService-1] INFO  AppiumDriverManager - Starting Appium driver initialization
+2026-12-02 00:11:58.699 [TestNG-PoolService-2] INFO  AppiumDriverManager - Starting Appium driver initialization
+2026-12-02 00:11:58.699 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:11:58.699 [TestNG-PoolService-1] INFO  AppiumDriverManager - Initializing Android driver
+2026-12-02 00:11:58.699 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:11:58.699 [TestNG-PoolService-2] INFO  AppiumDriverManager - Initializing Android driver
+2026-12-02 00:11:58.701 [TestNG-PoolService-1] DEBUG AppiumCapability - Configuring Android capabilities
+2026-12-02 00:11:58.701 [TestNG-PoolService-2] DEBUG AppiumCapability - Configuring Android capabilities
+2026-12-02 00:11:58.744 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: device.name
+2026-12-02 00:11:58.744 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: device.name
+2026-12-02 00:11:58.744 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: automation.name
+2026-12-02 00:11:58.744 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: automation.name
+2026-12-02 00:11:58.745 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.noReset
+2026-12-02 00:11:58.745 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.noReset
+2026-12-02 00:11:58.745 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.fullReset
+2026-12-02 00:11:58.745 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.fullReset
+2026-12-02 00:11:58.745 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: new.command.timeout
+2026-12-02 00:11:58.745 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: new.command.timeout
+2026-12-02 00:11:58.745 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: platform.version
+2026-12-02 00:11:58.745 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: platform.version
+2026-12-02 00:11:58.746 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: execution.target
+2026-12-02 00:11:58.746 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: execution.target
+2026-12-02 00:11:58.746 [TestNG-PoolService-1] INFO  AppiumDriverManager - Execution target: local
+2026-12-02 00:11:58.746 [TestNG-PoolService-2] INFO  AppiumDriverManager - Execution target: local
+2026-12-02 00:11:58.746 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: appium.server.url
+2026-12-02 00:11:58.746 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: appium.server.url
+2026-12-02 00:11:58.746 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: execution.target
+2026-12-02 00:11:58.746 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: execution.target
+2026-12-02 00:11:58.746 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.path
+2026-12-02 00:11:58.746 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.path
+2026-12-02 00:11:58.748 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.package
+2026-12-02 00:11:58.748 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.package
+2026-12-02 00:11:58.748 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.activity
+2026-12-02 00:11:58.748 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.activity
+2026-12-02 00:11:58.748 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: parallel.enabled
+2026-12-02 00:11:58.748 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: parallel.enabled
+2026-12-02 00:11:58.749 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: device.udids
+2026-12-02 00:11:58.750 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:11:58.750 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:11:58.750 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: android.system.port
+2026-12-02 00:11:58.750 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: thread.count
+2026-12-02 00:11:58.752 [TestNG-PoolService-2] INFO  DeviceManager - Configured device: RZGL52Z4MDY | Port: 8200 | MJPEG port: null
+2026-12-02 00:11:58.752 [TestNG-PoolService-2] INFO  DeviceManager - Configured device: emulator-5554 | Port: 8201 | MJPEG port: null
+2026-12-02 00:11:58.753 [TestNG-PoolService-2] INFO  DeviceManager - Device pool initialized with 2 devices
+2026-12-02 00:11:58.764 [TestNG-PoolService-2] INFO  DeviceManager - Device allocated: RZGL52Z4MDY | Port: 8200 | MJPEG port: null
+2026-12-02 00:11:58.765 [TestNG-PoolService-1] INFO  DeviceManager - Device allocated: emulator-5554 | Port: 8201 | MJPEG port: null
+2026-12-02 00:11:58.765 [TestNG-PoolService-2] INFO  AppiumDriverManager - Parallel execution on device: RZGL52Z4MDY | System port: 8200
+2026-12-02 00:11:58.765 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.path
+2026-12-02 00:11:58.765 [TestNG-PoolService-1] INFO  AppiumDriverManager - Parallel execution on device: emulator-5554 | System port: 8201
+2026-12-02 00:11:58.765 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.path
+2026-12-02 00:11:58.765 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Application path: C:\Users\Public\tui-mobile-automation-assessment\apps\TUIChallengeApp.apk
+2026-12-02 00:11:58.766 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Application path: C:\Users\Public\tui-mobile-automation-assessment\apps\TUIChallengeApp.apk
+2026-12-02 00:11:58.766 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Connecting to Appium server
+2026-12-02 00:11:58.767 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Connecting to Appium server
+2026-12-02 00:12:07.237 [TestNG-PoolService-2] INFO  AppiumDriverManager - Appium driver initialized successfully
+2026-12-02 00:12:07.239 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Appium session ID: e690f3e8-e7a4-423e-9e51-0ad2ddf4c785
+2026-12-02 00:12:07.248 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:12:07.641 [TestNG-PoolService-1] INFO  AppiumDriverManager - Appium driver initialized successfully
+2026-12-02 00:12:07.642 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Appium session ID: 2452b8bc-b714-4b29-8b89-0b6a4f85f898
+2026-12-02 00:12:07.644 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:12:08.998 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:12:09.073 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:12:09.476 [TestNG-PoolService-2] INFO  LoginPage - Verifying Login screen
+2026-12-02 00:12:09.476 [TestNG-PoolService-1] INFO  LoginPage - Verifying Login screen
+2026-12-02 00:12:09.477 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:09.477 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:10.268 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:10.269 [TestNG-PoolService-2] DEBUG LoginPage - Login screen displayed: true
+2026-12-02 00:12:10.271 [TestNG-PoolService-2] INFO  LoginSteps - Application launched and Login screen verified successfully
+2026-12-02 00:12:10.277 [TestNG-PoolService-2] INFO  TestDataSteps - Loading test data for source: login
+2026-12-02 00:12:10.341 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:12:10.342 [TestNG-PoolService-1] DEBUG LoginPage - Login screen displayed: true
+2026-12-02 00:12:10.342 [TestNG-PoolService-1] INFO  LoginSteps - Application launched and Login screen verified successfully
+2026-12-02 00:12:10.342 [TestNG-PoolService-1] INFO  TestDataSteps - Loading test data for source: login
+2026-12-02 00:12:10.411 [TestNG-PoolService-2] DEBUG TestDataReader - Requested criteria: [valid username, valid password, valid date]
+2026-12-02 00:12:10.411 [TestNG-PoolService-1] DEBUG TestDataReader - Requested criteria: [valid username, valid password, valid date]
+2026-12-02 00:12:10.412 [TestNG-PoolService-2] DEBUG TestDataReader - Reading test data file: testdata/login.json
+2026-12-02 00:12:10.412 [TestNG-PoolService-1] DEBUG TestDataReader - Reading test data file: testdata/login.json
+2026-12-02 00:12:10.441 [TestNG-PoolService-2] DEBUG TestDataReader - Number of matching records: 1
+2026-12-02 00:12:10.441 [TestNG-PoolService-1] DEBUG TestDataReader - Number of matching records: 1
+2026-12-02 00:12:10.441 [TestNG-PoolService-2] DEBUG TestDataReader - Test data record selected successfully
+2026-12-02 00:12:10.441 [TestNG-PoolService-1] DEBUG TestDataReader - Test data record selected successfully
+2026-12-02 00:12:10.441 [TestNG-PoolService-1] DEBUG ScenarioContext - Test data stored in scenario context
+2026-12-02 00:12:10.441 [TestNG-PoolService-2] DEBUG ScenarioContext - Test data stored in scenario context
+2026-12-02 00:12:10.441 [TestNG-PoolService-1] INFO  TestDataSteps - Test data loaded successfully for source: login
+2026-12-02 00:12:10.441 [TestNG-PoolService-2] INFO  TestDataSteps - Test data loaded successfully for source: login
+2026-12-02 00:12:10.445 [TestNG-PoolService-2] INFO  LoginPage - Performing login operation
+2026-12-02 00:12:10.445 [TestNG-PoolService-2] INFO  LoginPage - Entering login details
+2026-12-02 00:12:10.445 [TestNG-PoolService-1] INFO  LoginPage - Performing login operation
+2026-12-02 00:12:10.446 [TestNG-PoolService-2] INFO  LoginPage - Entering username
+2026-12-02 00:12:10.446 [TestNG-PoolService-1] INFO  LoginPage - Entering login details
+2026-12-02 00:12:10.446 [TestNG-PoolService-2] DEBUG BasePage - Entering text into element
+2026-12-02 00:12:10.446 [TestNG-PoolService-1] INFO  LoginPage - Entering username
+2026-12-02 00:12:10.446 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:10.446 [TestNG-PoolService-1] DEBUG BasePage - Entering text into element
+2026-12-02 00:12:10.446 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:10.446 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:10.446 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:10.920 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:10.920 [TestNG-PoolService-2] DEBUG BasePage - Waiting for Android element to receive focus
+2026-12-02 00:12:10.925 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:10.925 [TestNG-PoolService-1] DEBUG BasePage - Waiting for Android element to receive focus
+2026-12-02 00:12:13.523 [TestNG-PoolService-2] DEBUG BasePage - Text entered successfully
+2026-12-02 00:12:13.523 [TestNG-PoolService-2] INFO  LoginPage - Entering password
+2026-12-02 00:12:13.523 [TestNG-PoolService-2] DEBUG BasePage - Entering text into element
+2026-12-02 00:12:13.523 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:13.523 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:13.811 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:13.811 [TestNG-PoolService-2] DEBUG BasePage - Waiting for Android element to receive focus
+2026-12-02 00:12:15.351 [TestNG-PoolService-2] DEBUG BasePage - Text entered successfully
+2026-12-02 00:12:15.351 [TestNG-PoolService-2] INFO  LoginPage - Entering date of birth
+2026-12-02 00:12:15.351 [TestNG-PoolService-2] DEBUG LoginPage - Opening date picker
+2026-12-02 00:12:15.351 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:15.372 [TestNG-PoolService-1] DEBUG BasePage - Text entered successfully
+2026-12-02 00:12:15.372 [TestNG-PoolService-1] INFO  LoginPage - Entering password
+2026-12-02 00:12:15.372 [TestNG-PoolService-1] DEBUG BasePage - Entering text into element
+2026-12-02 00:12:15.372 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:15.373 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:16.509 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:16.510 [TestNG-PoolService-2] DEBUG LoginPage - Switching to date text input mode
+2026-12-02 00:12:16.510 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:16.906 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:16.906 [TestNG-PoolService-1] DEBUG BasePage - Waiting for Android element to receive focus
+2026-12-02 00:12:18.475 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:18.475 [TestNG-PoolService-2] DEBUG LoginPage - Entering date into date input field
+2026-12-02 00:12:18.475 [TestNG-PoolService-2] DEBUG BasePage - Entering text into element
+2026-12-02 00:12:18.475 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:18.476 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:18.983 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:18.983 [TestNG-PoolService-2] DEBUG BasePage - Waiting for Android element to receive focus
+2026-12-02 00:12:19.725 [TestNG-PoolService-1] DEBUG BasePage - Text entered successfully
+2026-12-02 00:12:19.725 [TestNG-PoolService-1] INFO  LoginPage - Entering date of birth
+2026-12-02 00:12:19.725 [TestNG-PoolService-1] DEBUG LoginPage - Opening date picker
+2026-12-02 00:12:19.725 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:21.543 [TestNG-PoolService-2] DEBUG BasePage - Text entered successfully
+2026-12-02 00:12:21.543 [TestNG-PoolService-2] DEBUG LoginPage - Confirming date selection
+2026-12-02 00:12:21.543 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:22.385 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:22.387 [TestNG-PoolService-2] INFO  LoginPage - Clicking Submit button
+2026-12-02 00:12:22.387 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:22.629 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:22.629 [TestNG-PoolService-1] DEBUG LoginPage - Switching to date text input mode
+2026-12-02 00:12:22.629 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:23.605 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:23.605 [TestNG-PoolService-2] INFO  LoginSteps - Verifying expected screen: Home
+2026-12-02 00:12:23.606 [TestNG-PoolService-2] INFO  HomePage - Verifying Home screen
+2026-12-02 00:12:23.607 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:23.858 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:23.859 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:24.151 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:24.152 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:24.321 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:24.321 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:24.479 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:24.480 [TestNG-PoolService-2] DEBUG HomePage - Home screen displayed: true
+2026-12-02 00:12:24.480 [TestNG-PoolService-2] INFO  LoginSteps - Expected Home screen verified successfully
+2026-12-02 00:12:24.483 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:12:25.039 [TestNG-PoolService-2] INFO  BasePage - Sending application to background for 5 seconds
+2026-12-02 00:12:25.135 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:25.135 [TestNG-PoolService-1] DEBUG LoginPage - Entering date into date input field
+2026-12-02 00:12:25.135 [TestNG-PoolService-1] DEBUG BasePage - Entering text into element
+2026-12-02 00:12:25.135 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:25.136 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:26.295 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:26.295 [TestNG-PoolService-1] DEBUG BasePage - Waiting for Android element to receive focus
+2026-12-02 00:12:29.508 [TestNG-PoolService-1] DEBUG BasePage - Text entered successfully
+2026-12-02 00:12:29.508 [TestNG-PoolService-1] DEBUG LoginPage - Confirming date selection
+2026-12-02 00:12:29.508 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:30.800 [TestNG-PoolService-2] INFO  BasePage - Application resumed from background
+2026-12-02 00:12:30.801 [TestNG-PoolService-2] INFO  HomePage - Verifying Home screen
+2026-12-02 00:12:30.802 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:31.460 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:31.460 [TestNG-PoolService-1] INFO  LoginPage - Clicking Submit button
+2026-12-02 00:12:31.460 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:31.882 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:31.882 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:31.983 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:31.983 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:32.072 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:32.073 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:32.153 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:32.153 [TestNG-PoolService-2] DEBUG HomePage - Home screen displayed: true
+2026-12-02 00:12:32.153 [TestNG-PoolService-2] INFO  HomeSteps - Home screen verification successful
+2026-12-02 00:12:32.159 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: screenshot.on.success
+2026-12-02 00:12:32.159 [TestNG-PoolService-2] INFO  Hooks - Capturing Success screenshot
+2026-12-02 00:12:32.593 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:32.594 [TestNG-PoolService-1] INFO  LoginSteps - Verifying expected screen: Home
+2026-12-02 00:12:32.594 [TestNG-PoolService-1] INFO  HomePage - Verifying Home screen
+2026-12-02 00:12:32.595 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:32.939 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:12:32.940 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:33.096 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:12:33.096 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:33.314 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:12:33.315 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:33.473 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:12:33.474 [TestNG-PoolService-1] DEBUG HomePage - Home screen displayed: true
+2026-12-02 00:12:33.474 [TestNG-PoolService-1] INFO  LoginSteps - Expected Home screen verified successfully
+2026-12-02 00:12:33.475 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:12:33.971 [TestNG-PoolService-1] INFO  HomeSteps - Verifying content under tabs: [All, Hotels, Holidays]
+2026-12-02 00:12:33.972 [TestNG-PoolService-1] INFO  HomePage - Selecting All tab
+2026-12-02 00:12:34.089 [TestNG-PoolService-2] INFO  Hooks - Success screenshot attached successfully
+2026-12-02 00:12:34.104 [TestNG-PoolService-2] INFO  Hooks - Screenshot saved: target\screenshots\success\Verify_app_remains_on_Home_screen_after_suspend_and_resume_d010b170-4927-462b-8ca3-c5fcbb4b5666.png
+2026-12-02 00:12:34.104 [TestNG-PoolService-2] INFO  AppiumDriverManager - Terminating Appium driver
+2026-12-02 00:12:34.121 [TestNG-PoolService-1] DEBUG HomePage - All tab is already selected
+2026-12-02 00:12:34.122 [TestNG-PoolService-1] DEBUG HomePage - Verifying whether All tab is selected
+2026-12-02 00:12:34.314 [TestNG-PoolService-1] DEBUG HomePage - All tab selected: true
+2026-12-02 00:12:34.316 [TestNG-PoolService-1] INFO  HomeSteps - All tab selection verified successfully
+2026-12-02 00:12:34.316 [TestNG-PoolService-1] DEBUG HomePage - Checking content card visibility
+2026-12-02 00:12:34.745 [TestNG-PoolService-1] DEBUG HomePage - Content cards are visible
+2026-12-02 00:12:34.746 [TestNG-PoolService-1] INFO  HomeSteps - Content cards visibility verified successfully
+2026-12-02 00:12:34.746 [TestNG-PoolService-1] INFO  HomePage - Selecting Hotels tab
+2026-12-02 00:12:34.838 [TestNG-PoolService-2] INFO  AppiumDriverManager - Appium driver terminated successfully
+2026-12-02 00:12:34.838 [TestNG-PoolService-2] INFO  DeviceManager - Device released: RZGL52Z4MDY | Port: 8200 | MJPEG port: null
+2026-12-02 00:12:34.839 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Driver removed from ThreadLocal
+2026-12-02 00:12:34.839 [TestNG-PoolService-2] INFO  Hooks - Scenario: Verify app remains on Home screen after suspend and resume
+2026-12-02 00:12:34.839 [TestNG-PoolService-2] INFO  Hooks - Scenario status: PASSED
+2026-12-02 00:12:34.839 [TestNG-PoolService-2] INFO  Hooks - ========================================
+2026-12-02 00:12:34.848 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: retry.count
+2026-12-02 00:12:34.866 [TestNG-PoolService-2] INFO  Hooks - ========================================
+2026-12-02 00:12:34.866 [TestNG-PoolService-2] INFO  Hooks - Starting scenario: Verify Home screen is displayed on logging in with valid credentials
+2026-12-02 00:12:34.866 [TestNG-PoolService-2] INFO  Hooks - ========================================
+2026-12-02 00:12:34.866 [TestNG-PoolService-2] INFO  AppiumDriverManager - Starting Appium driver initialization
+2026-12-02 00:12:34.867 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:34.867 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:34.867 [TestNG-PoolService-2] INFO  AppiumDriverManager - Initializing Android driver
+2026-12-02 00:12:34.867 [TestNG-PoolService-2] DEBUG AppiumCapability - Configuring Android capabilities
+2026-12-02 00:12:34.867 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: device.name
+2026-12-02 00:12:34.868 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: automation.name
+2026-12-02 00:12:34.868 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.noReset
+2026-12-02 00:12:34.868 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.fullReset
+2026-12-02 00:12:34.868 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: new.command.timeout
+2026-12-02 00:12:34.868 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: platform.version
+2026-12-02 00:12:34.869 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: execution.target
+2026-12-02 00:12:34.869 [TestNG-PoolService-2] INFO  AppiumDriverManager - Execution target: local
+2026-12-02 00:12:34.869 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: appium.server.url
+2026-12-02 00:12:34.869 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: execution.target
+2026-12-02 00:12:34.869 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.path
+2026-12-02 00:12:34.870 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.package
+2026-12-02 00:12:34.870 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.activity
+2026-12-02 00:12:34.870 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: parallel.enabled
+2026-12-02 00:12:34.870 [TestNG-PoolService-2] INFO  DeviceManager - Device allocated: RZGL52Z4MDY | Port: 8200 | MJPEG port: null
+2026-12-02 00:12:34.870 [TestNG-PoolService-2] INFO  AppiumDriverManager - Parallel execution on device: RZGL52Z4MDY | System port: 8200
+2026-12-02 00:12:34.870 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: app.path
+2026-12-02 00:12:34.870 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Application path: C:\Users\Public\tui-mobile-automation-assessment\apps\TUIChallengeApp.apk
+2026-12-02 00:12:34.872 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Connecting to Appium server
+2026-12-02 00:12:35.458 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:35.459 [TestNG-PoolService-1] DEBUG HomePage - Verifying whether Hotels tab is selected
+2026-12-02 00:12:35.909 [TestNG-PoolService-1] DEBUG HomePage - Hotels tab selected: true
+2026-12-02 00:12:35.910 [TestNG-PoolService-1] INFO  HomeSteps - Hotels tab selection verified successfully
+2026-12-02 00:12:35.910 [TestNG-PoolService-1] DEBUG HomePage - Checking content card visibility
+2026-12-02 00:12:36.481 [TestNG-PoolService-1] DEBUG HomePage - Content cards are visible
+2026-12-02 00:12:36.482 [TestNG-PoolService-1] INFO  HomeSteps - Content cards visibility verified successfully
+2026-12-02 00:12:36.482 [TestNG-PoolService-1] INFO  HomePage - Selecting Holidays tab
+2026-12-02 00:12:36.646 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:37.854 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:37.855 [TestNG-PoolService-1] DEBUG HomePage - Verifying whether Holidays tab is selected
+2026-12-02 00:12:38.026 [TestNG-PoolService-1] DEBUG HomePage - Holidays tab selected: true
+2026-12-02 00:12:38.027 [TestNG-PoolService-1] INFO  HomeSteps - Holidays tab selection verified successfully
+2026-12-02 00:12:38.027 [TestNG-PoolService-1] DEBUG HomePage - Checking content card visibility
+2026-12-02 00:12:38.598 [TestNG-PoolService-1] DEBUG HomePage - Content cards are visible
+2026-12-02 00:12:38.598 [TestNG-PoolService-1] INFO  HomeSteps - Content cards visibility verified successfully
+2026-12-02 00:12:38.598 [TestNG-PoolService-1] INFO  HomeSteps - Content visibility verified under all specified tabs
+2026-12-02 00:12:38.599 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: screenshot.on.success
+2026-12-02 00:12:38.599 [TestNG-PoolService-1] INFO  Hooks - Capturing Success screenshot
+2026-12-02 00:12:40.514 [TestNG-PoolService-1] INFO  Hooks - Success screenshot attached successfully
+2026-12-02 00:12:40.525 [TestNG-PoolService-1] INFO  Hooks - Screenshot saved: target\screenshots\success\Verify_content_is_displayed_under_all_Home_screen_tabs_eebba701-b4d4-4425-ad59-7bbcef69172d.png
+2026-12-02 00:12:40.525 [TestNG-PoolService-1] INFO  AppiumDriverManager - Terminating Appium driver
+2026-12-02 00:12:41.446 [TestNG-PoolService-1] INFO  AppiumDriverManager - Appium driver terminated successfully
+2026-12-02 00:12:41.446 [TestNG-PoolService-1] INFO  DeviceManager - Device released: emulator-5554 | Port: 8201 | MJPEG port: null
+2026-12-02 00:12:41.446 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Driver removed from ThreadLocal
+2026-12-02 00:12:41.446 [TestNG-PoolService-1] INFO  Hooks - Scenario: Verify content is displayed under all Home screen tabs
+2026-12-02 00:12:41.447 [TestNG-PoolService-1] INFO  Hooks - Scenario status: PASSED
+2026-12-02 00:12:41.447 [TestNG-PoolService-1] INFO  Hooks - ========================================
+2026-12-02 00:12:41.449 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: retry.count
+2026-12-02 00:12:41.458 [TestNG-PoolService-1] INFO  Hooks - ========================================
+2026-12-02 00:12:41.458 [TestNG-PoolService-1] INFO  Hooks - Starting scenario: Verify validation error when submitting empty login fields
+2026-12-02 00:12:41.458 [TestNG-PoolService-1] INFO  Hooks - ========================================
+2026-12-02 00:12:41.458 [TestNG-PoolService-1] INFO  AppiumDriverManager - Starting Appium driver initialization
+2026-12-02 00:12:41.458 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:41.459 [TestNG-PoolService-1] INFO  AppiumDriverManager - Initializing Android driver
+2026-12-02 00:12:41.459 [TestNG-PoolService-1] DEBUG AppiumCapability - Configuring Android capabilities
+2026-12-02 00:12:41.459 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: device.name
+2026-12-02 00:12:41.459 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: automation.name
+2026-12-02 00:12:41.459 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.noReset
+2026-12-02 00:12:41.459 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.fullReset
+2026-12-02 00:12:41.459 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: new.command.timeout
+2026-12-02 00:12:41.460 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: platform.version
+2026-12-02 00:12:41.460 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: execution.target
+2026-12-02 00:12:41.460 [TestNG-PoolService-1] INFO  AppiumDriverManager - Execution target: local
+2026-12-02 00:12:41.460 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: appium.server.url
+2026-12-02 00:12:41.460 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: execution.target
+2026-12-02 00:12:41.460 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.path
+2026-12-02 00:12:41.460 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.package
+2026-12-02 00:12:41.460 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.activity
+2026-12-02 00:12:41.461 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: parallel.enabled
+2026-12-02 00:12:41.461 [TestNG-PoolService-1] INFO  DeviceManager - Device allocated: emulator-5554 | Port: 8201 | MJPEG port: null
+2026-12-02 00:12:41.461 [TestNG-PoolService-1] INFO  AppiumDriverManager - Parallel execution on device: emulator-5554 | System port: 8201
+2026-12-02 00:12:41.461 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.path
+2026-12-02 00:12:41.461 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Application path: C:\Users\Public\tui-mobile-automation-assessment\apps\TUIChallengeApp.apk
+2026-12-02 00:12:41.462 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Connecting to Appium server
+2026-12-02 00:12:43.235 [TestNG-PoolService-2] INFO  AppiumDriverManager - Appium driver initialized successfully
+2026-12-02 00:12:43.235 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Appium session ID: 1bbce11f-bc34-4def-acce-d10bd3adc16e
+2026-12-02 00:12:43.238 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:12:43.765 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:12:44.091 [TestNG-PoolService-2] INFO  LoginPage - Verifying Login screen
+2026-12-02 00:12:44.091 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:44.804 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:44.804 [TestNG-PoolService-2] DEBUG LoginPage - Login screen displayed: true
+2026-12-02 00:12:44.804 [TestNG-PoolService-2] INFO  LoginSteps - Application launched and Login screen verified successfully
+2026-12-02 00:12:44.805 [TestNG-PoolService-2] INFO  TestDataSteps - Loading test data for source: login
+2026-12-02 00:12:44.805 [TestNG-PoolService-2] DEBUG TestDataReader - Requested criteria: [valid username, valid password, valid date]
+2026-12-02 00:12:44.805 [TestNG-PoolService-2] DEBUG TestDataReader - Reading test data file: testdata/login.json
+2026-12-02 00:12:44.807 [TestNG-PoolService-2] DEBUG TestDataReader - Number of matching records: 1
+2026-12-02 00:12:44.807 [TestNG-PoolService-2] DEBUG TestDataReader - Test data record selected successfully
+2026-12-02 00:12:44.807 [TestNG-PoolService-2] DEBUG ScenarioContext - Test data stored in scenario context
+2026-12-02 00:12:44.807 [TestNG-PoolService-2] INFO  TestDataSteps - Test data loaded successfully for source: login
+2026-12-02 00:12:44.808 [TestNG-PoolService-2] INFO  LoginPage - Entering login details
+2026-12-02 00:12:44.808 [TestNG-PoolService-2] INFO  LoginPage - Entering username
+2026-12-02 00:12:44.808 [TestNG-PoolService-2] DEBUG BasePage - Entering text into element
+2026-12-02 00:12:44.808 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:44.808 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:45.040 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:45.040 [TestNG-PoolService-2] DEBUG BasePage - Waiting for Android element to receive focus
+2026-12-02 00:12:47.611 [TestNG-PoolService-2] DEBUG BasePage - Text entered successfully
+2026-12-02 00:12:47.611 [TestNG-PoolService-2] INFO  LoginPage - Entering password
+2026-12-02 00:12:47.611 [TestNG-PoolService-2] DEBUG BasePage - Entering text into element
+2026-12-02 00:12:47.611 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:47.611 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:47.880 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:47.882 [TestNG-PoolService-2] DEBUG BasePage - Waiting for Android element to receive focus
+2026-12-02 00:12:48.503 [TestNG-PoolService-1] INFO  AppiumDriverManager - Appium driver initialized successfully
+2026-12-02 00:12:48.503 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Appium session ID: 97b4b4fa-6121-4aa6-9ffe-2997af307622
+2026-12-02 00:12:48.506 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:12:48.931 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:12:49.145 [TestNG-PoolService-1] INFO  LoginPage - Verifying Login screen
+2026-12-02 00:12:49.145 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:49.346 [TestNG-PoolService-2] DEBUG BasePage - Text entered successfully
+2026-12-02 00:12:49.347 [TestNG-PoolService-2] INFO  LoginPage - Entering date of birth
+2026-12-02 00:12:49.347 [TestNG-PoolService-2] DEBUG LoginPage - Opening date picker
+2026-12-02 00:12:49.347 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:49.871 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:12:49.871 [TestNG-PoolService-1] DEBUG LoginPage - Login screen displayed: true
+2026-12-02 00:12:49.871 [TestNG-PoolService-1] INFO  LoginSteps - Application launched and Login screen verified successfully
+2026-12-02 00:12:49.872 [TestNG-PoolService-1] INFO  TestDataSteps - Loading test data for source: login
+2026-12-02 00:12:49.872 [TestNG-PoolService-1] DEBUG TestDataReader - Requested criteria: [empty username, empty password, empty date]
+2026-12-02 00:12:49.872 [TestNG-PoolService-1] DEBUG TestDataReader - Reading test data file: testdata/login.json
+2026-12-02 00:12:49.873 [TestNG-PoolService-1] DEBUG TestDataReader - Number of matching records: 1
+2026-12-02 00:12:49.873 [TestNG-PoolService-1] DEBUG TestDataReader - Test data record selected successfully
+2026-12-02 00:12:49.873 [TestNG-PoolService-1] DEBUG ScenarioContext - Test data stored in scenario context
+2026-12-02 00:12:49.873 [TestNG-PoolService-1] INFO  TestDataSteps - Test data loaded successfully for source: login
+2026-12-02 00:12:49.874 [TestNG-PoolService-1] INFO  LoginPage - Entering login details
+2026-12-02 00:12:49.874 [TestNG-PoolService-1] DEBUG LoginPage - Username is empty. Skipping username entry
+2026-12-02 00:12:49.874 [TestNG-PoolService-1] DEBUG LoginPage - Password is empty. Skipping password entry
+2026-12-02 00:12:49.874 [TestNG-PoolService-1] DEBUG LoginPage - Date of birth is empty. Skipping date entry
+2026-12-02 00:12:49.874 [TestNG-PoolService-1] INFO  LoginPage - Clicking Submit button
+2026-12-02 00:12:49.874 [TestNG-PoolService-1] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:50.519 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:50.519 [TestNG-PoolService-2] DEBUG LoginPage - Switching to date text input mode
+2026-12-02 00:12:50.519 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:50.871 [TestNG-PoolService-1] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:50.871 [TestNG-PoolService-1] INFO  LoginSteps - Verifying expected login validation messages
+2026-12-02 00:12:50.872 [TestNG-PoolService-1] DEBUG LoginPage - Retrieving username validation message
+2026-12-02 00:12:50.872 [TestNG-PoolService-1] DEBUG BasePage - Retrieving text from element
+2026-12-02 00:12:51.171 [TestNG-PoolService-1] DEBUG BasePage - Element text retrieved successfully
+2026-12-02 00:12:51.171 [TestNG-PoolService-1] INFO  LoginSteps - Username error message verified successfully
+2026-12-02 00:12:51.172 [TestNG-PoolService-1] DEBUG LoginPage - Retrieving password validation message
+2026-12-02 00:12:51.172 [TestNG-PoolService-1] DEBUG BasePage - Retrieving text from element
+2026-12-02 00:12:51.425 [TestNG-PoolService-1] DEBUG BasePage - Element text retrieved successfully
+2026-12-02 00:12:51.425 [TestNG-PoolService-1] INFO  LoginSteps - Password error message verified successfully
+2026-12-02 00:12:51.425 [TestNG-PoolService-1] DEBUG LoginPage - Retrieving date of birth validation message
+2026-12-02 00:12:51.425 [TestNG-PoolService-1] DEBUG BasePage - Retrieving text from element
+2026-12-02 00:12:51.619 [TestNG-PoolService-1] DEBUG BasePage - Element text retrieved successfully
+2026-12-02 00:12:51.619 [TestNG-PoolService-1] INFO  LoginSteps - Date of birth error message verified successfully
+2026-12-02 00:12:51.619 [TestNG-PoolService-1] INFO  LoginSteps - All expected login validation messages verified successfully
+2026-12-02 00:12:51.620 [TestNG-PoolService-1] INFO  LoginSteps - Verifying expected screen: Login
+2026-12-02 00:12:51.620 [TestNG-PoolService-1] INFO  LoginPage - Verifying Login screen
+2026-12-02 00:12:51.620 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:51.721 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:12:51.722 [TestNG-PoolService-1] DEBUG LoginPage - Login screen displayed: true
+2026-12-02 00:12:51.722 [TestNG-PoolService-1] INFO  LoginSteps - Expected Login screen verified successfully
+2026-12-02 00:12:51.723 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: screenshot.on.success
+2026-12-02 00:12:51.723 [TestNG-PoolService-1] INFO  Hooks - Capturing Success screenshot
+2026-12-02 00:12:52.201 [TestNG-PoolService-1] INFO  Hooks - Success screenshot attached successfully
+2026-12-02 00:12:52.203 [TestNG-PoolService-1] INFO  Hooks - Screenshot saved: target\screenshots\success\Verify_validation_error_when_submitting_empty_login_fields_7f8b3c56-1eb5-418d-b11c-178ffe3153ef.png
+2026-12-02 00:12:52.203 [TestNG-PoolService-1] INFO  AppiumDriverManager - Terminating Appium driver
+2026-12-02 00:12:52.998 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:52.998 [TestNG-PoolService-2] DEBUG LoginPage - Entering date into date input field
+2026-12-02 00:12:52.998 [TestNG-PoolService-2] DEBUG BasePage - Entering text into element
+2026-12-02 00:12:52.998 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:52.998 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:53.185 [TestNG-PoolService-1] INFO  AppiumDriverManager - Appium driver terminated successfully
+2026-12-02 00:12:53.186 [TestNG-PoolService-1] INFO  DeviceManager - Device released: emulator-5554 | Port: 8201 | MJPEG port: null
+2026-12-02 00:12:53.186 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Driver removed from ThreadLocal
+2026-12-02 00:12:53.186 [TestNG-PoolService-1] INFO  Hooks - Scenario: Verify validation error when submitting empty login fields
+2026-12-02 00:12:53.186 [TestNG-PoolService-1] INFO  Hooks - Scenario status: PASSED
+2026-12-02 00:12:53.187 [TestNG-PoolService-1] INFO  Hooks - ========================================
+2026-12-02 00:12:53.188 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: retry.count
+2026-12-02 00:12:53.198 [TestNG-PoolService-1] INFO  Hooks - ========================================
+2026-12-02 00:12:53.199 [TestNG-PoolService-1] INFO  Hooks - Starting scenario: Verify the UI elements in the Login screen
+2026-12-02 00:12:53.199 [TestNG-PoolService-1] INFO  Hooks - ========================================
+2026-12-02 00:12:53.199 [TestNG-PoolService-1] INFO  AppiumDriverManager - Starting Appium driver initialization
+2026-12-02 00:12:53.199 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: platform.name
+2026-12-02 00:12:53.199 [TestNG-PoolService-1] INFO  AppiumDriverManager - Initializing Android driver
+2026-12-02 00:12:53.199 [TestNG-PoolService-1] DEBUG AppiumCapability - Configuring Android capabilities
+2026-12-02 00:12:53.199 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: device.name
+2026-12-02 00:12:53.200 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: automation.name
+2026-12-02 00:12:53.200 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.noReset
+2026-12-02 00:12:53.200 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.fullReset
+2026-12-02 00:12:53.200 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: new.command.timeout
+2026-12-02 00:12:53.200 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: platform.version
+2026-12-02 00:12:53.200 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: execution.target
+2026-12-02 00:12:53.200 [TestNG-PoolService-1] INFO  AppiumDriverManager - Execution target: local
+2026-12-02 00:12:53.200 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: appium.server.url
+2026-12-02 00:12:53.200 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: execution.target
+2026-12-02 00:12:53.200 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.path
+2026-12-02 00:12:53.200 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.package
+2026-12-02 00:12:53.201 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.activity
+2026-12-02 00:12:53.201 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: parallel.enabled
+2026-12-02 00:12:53.201 [TestNG-PoolService-1] INFO  DeviceManager - Device allocated: emulator-5554 | Port: 8201 | MJPEG port: null
+2026-12-02 00:12:53.201 [TestNG-PoolService-1] INFO  AppiumDriverManager - Parallel execution on device: emulator-5554 | System port: 8201
+2026-12-02 00:12:53.201 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: app.path
+2026-12-02 00:12:53.201 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Application path: C:\Users\Public\tui-mobile-automation-assessment\apps\TUIChallengeApp.apk
+2026-12-02 00:12:53.202 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Connecting to Appium server
+2026-12-02 00:12:53.885 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:53.885 [TestNG-PoolService-2] DEBUG BasePage - Waiting for Android element to receive focus
+2026-12-02 00:12:56.829 [TestNG-PoolService-2] DEBUG BasePage - Text entered successfully
+2026-12-02 00:12:56.829 [TestNG-PoolService-2] DEBUG LoginPage - Confirming date selection
+2026-12-02 00:12:56.829 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:57.669 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:57.669 [TestNG-PoolService-2] INFO  LoginPage - Clicking Submit button
+2026-12-02 00:12:57.669 [TestNG-PoolService-2] DEBUG BasePage - Waiting for element to be clickable
+2026-12-02 00:12:58.585 [TestNG-PoolService-2] DEBUG BasePage - Element clicked successfully
+2026-12-02 00:12:58.586 [TestNG-PoolService-2] INFO  LoginSteps - Verifying expected screen: Home
+2026-12-02 00:12:58.586 [TestNG-PoolService-2] INFO  HomePage - Verifying Home screen
+2026-12-02 00:12:58.586 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:58.677 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:58.677 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:58.745 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:58.745 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:58.816 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:58.816 [TestNG-PoolService-2] DEBUG BasePage - Checking element visibility
+2026-12-02 00:12:58.918 [TestNG-PoolService-2] DEBUG BasePage - Element is visible
+2026-12-02 00:12:58.920 [TestNG-PoolService-2] DEBUG HomePage - Home screen displayed: true
+2026-12-02 00:12:58.920 [TestNG-PoolService-2] INFO  LoginSteps - Expected Home screen verified successfully
+2026-12-02 00:12:58.920 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:12:59.082 [TestNG-PoolService-2] DEBUG HomePage - Verifying whether All tab is selected
+2026-12-02 00:12:59.183 [TestNG-PoolService-2] DEBUG HomePage - All tab selected: true
+2026-12-02 00:12:59.183 [TestNG-PoolService-2] INFO  HomeSteps - All tab selection verified successfully
+2026-12-02 00:12:59.185 [TestNG-PoolService-2] DEBUG HomePage - Checking content card visibility
+2026-12-02 00:13:00.266 [TestNG-PoolService-2] DEBUG HomePage - Content cards are visible
+2026-12-02 00:13:00.266 [TestNG-PoolService-2] INFO  HomeSteps - Content cards visibility verified successfully
+2026-12-02 00:13:00.267 [TestNG-PoolService-2] DEBUG ConfigReader - Using configuration file property for key: screenshot.on.success
+2026-12-02 00:13:00.267 [TestNG-PoolService-2] INFO  Hooks - Capturing Success screenshot
+2026-12-02 00:13:01.635 [TestNG-PoolService-1] INFO  AppiumDriverManager - Appium driver initialized successfully
+2026-12-02 00:13:01.635 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Appium session ID: a75fad79-8831-40fc-a338-580f6d5aa50d
+2026-12-02 00:13:01.638 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:13:01.966 [TestNG-PoolService-2] INFO  Hooks - Success screenshot attached successfully
+2026-12-02 00:13:01.977 [TestNG-PoolService-2] INFO  Hooks - Screenshot saved: target\screenshots\success\Verify_Home_screen_is_displayed_on_logging_in_with_valid_credentials_8e9ea221-9d71-4a95-b0c0-937685d2b5a5.png
+2026-12-02 00:13:01.978 [TestNG-PoolService-2] INFO  AppiumDriverManager - Terminating Appium driver
+2026-12-02 00:13:02.045 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: explicit.wait
+2026-12-02 00:13:02.258 [TestNG-PoolService-1] INFO  LoginPage - Verifying Login screen
+2026-12-02 00:13:02.258 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:13:02.793 [TestNG-PoolService-2] INFO  AppiumDriverManager - Appium driver terminated successfully
+2026-12-02 00:13:02.793 [TestNG-PoolService-2] INFO  DeviceManager - Device released: RZGL52Z4MDY | Port: 8200 | MJPEG port: null
+2026-12-02 00:13:02.793 [TestNG-PoolService-2] DEBUG AppiumDriverManager - Driver removed from ThreadLocal
+2026-12-02 00:13:02.793 [TestNG-PoolService-2] INFO  Hooks - Scenario: Verify Home screen is displayed on logging in with valid credentials
+2026-12-02 00:13:02.793 [TestNG-PoolService-2] INFO  Hooks - Scenario status: PASSED
+2026-12-02 00:13:02.793 [TestNG-PoolService-2] INFO  Hooks - ========================================
+2026-12-02 00:13:02.794 [TestNG-PoolService-2] DEBUG ConfigReader - Using system property override for key: retry.count
+2026-12-02 00:13:03.023 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:13:03.023 [TestNG-PoolService-1] DEBUG LoginPage - Login screen displayed: true
+2026-12-02 00:13:03.023 [TestNG-PoolService-1] INFO  LoginSteps - Application launched and Login screen verified successfully
+2026-12-02 00:13:03.029 [TestNG-PoolService-1] INFO  LoginSteps - Verifying Login screen UI elements: [Username text field, Password text field, Date of birth text field, Eye button, Calendar icon, Submit button]
+2026-12-02 00:13:03.029 [TestNG-PoolService-1] DEBUG LoginPage - Checking visibility of UI element: Username text field
+2026-12-02 00:13:03.029 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:13:03.118 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:13:03.118 [TestNG-PoolService-1] DEBUG LoginPage - UI element 'Username text field' displayed: true
+2026-12-02 00:13:03.119 [TestNG-PoolService-1] INFO  LoginSteps - Verified UI element: Username text field
+2026-12-02 00:13:03.119 [TestNG-PoolService-1] DEBUG LoginPage - Checking visibility of UI element: Password text field
+2026-12-02 00:13:03.119 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:13:03.207 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:13:03.207 [TestNG-PoolService-1] DEBUG LoginPage - UI element 'Password text field' displayed: true
+2026-12-02 00:13:03.207 [TestNG-PoolService-1] INFO  LoginSteps - Verified UI element: Password text field
+2026-12-02 00:13:03.207 [TestNG-PoolService-1] DEBUG LoginPage - Checking visibility of UI element: Date of birth text field
+2026-12-02 00:13:03.207 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:13:03.295 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:13:03.295 [TestNG-PoolService-1] DEBUG LoginPage - UI element 'Date of birth text field' displayed: true
+2026-12-02 00:13:03.295 [TestNG-PoolService-1] INFO  LoginSteps - Verified UI element: Date of birth text field
+2026-12-02 00:13:03.295 [TestNG-PoolService-1] DEBUG LoginPage - Checking visibility of UI element: Eye button
+2026-12-02 00:13:03.295 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:13:03.359 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:13:03.359 [TestNG-PoolService-1] DEBUG LoginPage - UI element 'Eye button' displayed: true
+2026-12-02 00:13:03.359 [TestNG-PoolService-1] INFO  LoginSteps - Verified UI element: Eye button
+2026-12-02 00:13:03.359 [TestNG-PoolService-1] DEBUG LoginPage - Checking visibility of UI element: Calendar icon
+2026-12-02 00:13:03.359 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:13:03.412 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:13:03.412 [TestNG-PoolService-1] DEBUG LoginPage - UI element 'Calendar icon' displayed: true
+2026-12-02 00:13:03.412 [TestNG-PoolService-1] INFO  LoginSteps - Verified UI element: Calendar icon
+2026-12-02 00:13:03.412 [TestNG-PoolService-1] DEBUG LoginPage - Checking visibility of UI element: Submit button
+2026-12-02 00:13:03.412 [TestNG-PoolService-1] DEBUG BasePage - Checking element visibility
+2026-12-02 00:13:03.485 [TestNG-PoolService-1] DEBUG BasePage - Element is visible
+2026-12-02 00:13:03.485 [TestNG-PoolService-1] DEBUG LoginPage - UI element 'Submit button' displayed: true
+2026-12-02 00:13:03.486 [TestNG-PoolService-1] INFO  LoginSteps - Verified UI element: Submit button
+2026-12-02 00:13:03.486 [TestNG-PoolService-1] INFO  LoginSteps - All specified Login screen UI elements verified successfully
+2026-12-02 00:13:03.486 [TestNG-PoolService-1] DEBUG ConfigReader - Using configuration file property for key: screenshot.on.success
+2026-12-02 00:13:03.486 [TestNG-PoolService-1] INFO  Hooks - Capturing Success screenshot
+2026-12-02 00:13:03.768 [TestNG-PoolService-1] INFO  Hooks - Success screenshot attached successfully
+2026-12-02 00:13:03.769 [TestNG-PoolService-1] INFO  Hooks - Screenshot saved: target\screenshots\success\Verify_the_UI_elements_in_the_Login_screen_85a07a51-4dc9-4d9f-aa40-c297342848ab.png
+2026-12-02 00:13:03.769 [TestNG-PoolService-1] INFO  AppiumDriverManager - Terminating Appium driver
+2026-12-02 00:13:04.257 [TestNG-PoolService-1] INFO  AppiumDriverManager - Appium driver terminated successfully
+2026-12-02 00:13:04.257 [TestNG-PoolService-1] INFO  DeviceManager - Device released: emulator-5554 | Port: 8201 | MJPEG port: null
+2026-12-02 00:13:04.257 [TestNG-PoolService-1] DEBUG AppiumDriverManager - Driver removed from ThreadLocal
+2026-12-02 00:13:04.257 [TestNG-PoolService-1] INFO  Hooks - Scenario: Verify the UI elements in the Login screen
+2026-12-02 00:13:04.257 [TestNG-PoolService-1] INFO  Hooks - Scenario status: PASSED
+2026-12-02 00:13:04.257 [TestNG-PoolService-1] INFO  Hooks - ========================================
+2026-12-02 00:13:04.258 [TestNG-PoolService-1] DEBUG ConfigReader - Using system property override for key: retry.count
