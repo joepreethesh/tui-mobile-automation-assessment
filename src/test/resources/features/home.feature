@@ -8,7 +8,7 @@ Feature: Home screen functionality
       | valid date     |
     And user logs in with the loaded credentials
 
-  @regression @home
+  @smoke @regression @home
   Scenario: Verify content is displayed under all Home screen tabs
     Then user verifies content is seen under the following tabs
       | All      |

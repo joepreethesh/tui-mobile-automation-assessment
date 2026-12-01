@@ -260,7 +260,7 @@ Running on Jenkins in C:\Users\ASUS\.jenkins\workspace\TUI-Mobile-Automation
 [2026-11-29T15:00:55.532Z] 2026-11-29 20:30:55.281 [TestNG-PoolService-2] DEBUG TestDataReader - Test data record selected successfully
 [2026-11-29T15:00:55.532Z] 2026-11-29 20:30:55.282 [TestNG-PoolService-2] DEBUG ScenarioContext - Test data stored in scenario context
 [2026-11-29T15:00:55.532Z] 2026-11-29 20:30:55.282 [TestNG-PoolService-2] INFO  TestDataSteps - Test data loaded successfully for source: login
-[2026-11-29T15:00:55.532Z]   And user loads "login" test data                                   # com.ui.automation.stepdefinitions.TestDataSteps.userIsInScreen(java.lang.String,io.cucumber.datatable.DataTable)
+[2026-11-29T15:00:55.532Z]   And user loads "login" test data                                   # loadTestData(java.lang.String,io.cucumber.datatable.DataTable)
 [2026-11-29T15:00:55.532Z]     | valid username |
 [2026-11-29T15:00:55.532Z]     | valid password |
 [2026-11-29T15:00:55.532Z]     | valid date     |
@@ -319,7 +319,7 @@ Running on Jenkins in C:\Users\ASUS\.jenkins\workspace\TUI-Mobile-Automation
 [2026-11-29T15:01:01.099Z] 2026-11-29 20:31:00.926 [TestNG-PoolService-1] DEBUG TestDataReader - Test data record selected successfully
 [2026-11-29T15:01:01.099Z] 2026-11-29 20:31:00.926 [TestNG-PoolService-1] DEBUG ScenarioContext - Test data stored in scenario context
 [2026-11-29T15:01:01.099Z] 2026-11-29 20:31:00.926 [TestNG-PoolService-1] INFO  TestDataSteps - Test data loaded successfully for source: login
-[2026-11-29T15:01:01.099Z]   And user loads "login" test data                               # com.ui.automation.stepdefinitions.TestDataSteps.userIsInScreen(java.lang.String,io.cucumber.datatable.DataTable)
+[2026-11-29T15:01:01.099Z]   And user loads "login" test data                               # loadTestData(java.lang.String,io.cucumber.datatable.DataTable)
 [2026-11-29T15:01:01.099Z]     | valid username |
 [2026-11-29T15:01:01.099Z]     | valid password |
 [2026-11-29T15:01:01.099Z]     | valid date     |
@@ -471,7 +471,7 @@ Running on Jenkins in C:\Users\ASUS\.jenkins\workspace\TUI-Mobile-Automation
 [2026-11-29T15:01:14.492Z] 2026-11-29 20:31:14.215 [TestNG-PoolService-2] DEBUG TestDataReader - Test data record selected successfully
 [2026-11-29T15:01:14.492Z] 2026-11-29 20:31:14.215 [TestNG-PoolService-2] DEBUG ScenarioContext - Test data stored in scenario context
 [2026-11-29T15:01:14.492Z] 2026-11-29 20:31:14.215 [TestNG-PoolService-2] INFO  TestDataSteps - Test data loaded successfully for source: login
-[2026-11-29T15:01:14.492Z]   And user loads "login" test data                                   # com.ui.automation.stepdefinitions.TestDataSteps.userIsInScreen(java.lang.String,io.cucumber.datatable.DataTable)
+[2026-11-29T15:01:14.492Z]   And user loads "login" test data                                   # loadTestData(java.lang.String,io.cucumber.datatable.DataTable)
 [2026-11-29T15:01:14.492Z]     | valid username |
 [2026-11-29T15:01:14.492Z]     | valid password |
 [2026-11-29T15:01:14.492Z]     | valid date     |
@@ -709,7 +709,7 @@ Running on Jenkins in C:\Users\ASUS\.jenkins\workspace\TUI-Mobile-Automation
 [2026-11-29T15:01:39.999Z] 2026-11-29 20:31:39.933 [TestNG-PoolService-1] DEBUG TestDataReader - Test data record selected successfully
 [2026-11-29T15:01:39.999Z] 2026-11-29 20:31:39.935 [TestNG-PoolService-1] DEBUG ScenarioContext - Test data stored in scenario context
 [2026-11-29T15:01:39.999Z] 2026-11-29 20:31:39.935 [TestNG-PoolService-1] INFO  TestDataSteps - Test data loaded successfully for source: login
-[2026-11-29T15:01:39.999Z]   And user loads "login" test data                                             # com.ui.automation.stepdefinitions.TestDataSteps.userIsInScreen(java.lang.String,io.cucumber.datatable.DataTable)
+[2026-11-29T15:01:39.999Z]   And user loads "login" test data                                             # loadTestData(java.lang.String,io.cucumber.datatable.DataTable)
 [2026-11-29T15:01:39.999Z]     | valid username |
 [2026-11-29T15:01:39.999Z]     | valid password |
 [2026-11-29T15:01:39.999Z]     | valid date     |
@@ -763,7 +763,7 @@ Running on Jenkins in C:\Users\ASUS\.jenkins\workspace\TUI-Mobile-Automation
 [2026-11-29T15:01:46.918Z] 2026-11-29 20:31:46.676 [TestNG-PoolService-2] DEBUG TestDataReader - Test data record selected successfully
 [2026-11-29T15:01:46.918Z] 2026-11-29 20:31:46.676 [TestNG-PoolService-2] DEBUG ScenarioContext - Test data stored in scenario context
 [2026-11-29T15:01:46.918Z] 2026-11-29 20:31:46.676 [TestNG-PoolService-2] INFO  TestDataSteps - Test data loaded successfully for source: login
-[2026-11-29T15:01:46.918Z]   And user loads "login" test data                                   # com.ui.automation.stepdefinitions.TestDataSteps.userIsInScreen(java.lang.String,io.cucumber.datatable.DataTable)
+[2026-11-29T15:01:46.918Z]   And user loads "login" test data                                   # loadTestData(java.lang.String,io.cucumber.datatable.DataTable)
 [2026-11-29T15:01:46.918Z]     | empty username |
 [2026-11-29T15:01:46.918Z]     | empty password |
 [2026-11-29T15:01:46.918Z]     | empty date     |

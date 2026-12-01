@@ -19,7 +19,7 @@ public class TestDataSteps {
     }
 
     @Given("user loads {string} test data")
-    public void userIsInScreen(String source, DataTable table) {
+    public void loadTestData(String source, DataTable table) {
         LOGGER.info("Loading test data for source: {}", source);
         JsonNode data = TestDataReader.load(source, table.asList(String.class));
         context.setTestData(data);

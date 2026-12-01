@@ -226,7 +226,7 @@ Running on Jenkins in C:\Users\ASUS\.jenkins\workspace\TUI-Mobile-Automation
 [2026-11-29T14:50:30.063Z] 2026-11-29 20:20:29.972 [TestNG-PoolService-1] DEBUG TestDataReader - Test data record selected successfully
 [2026-11-29T14:50:30.063Z] 2026-11-29 20:20:29.973 [TestNG-PoolService-1] DEBUG ScenarioContext - Test data stored in scenario context
 [2026-11-29T14:50:30.063Z] 2026-11-29 20:20:29.973 [TestNG-PoolService-1] INFO  TestDataSteps - Test data loaded successfully for source: login
-[2026-11-29T14:50:30.063Z]   And user loads "login" test data                               # com.ui.automation.stepdefinitions.TestDataSteps.userIsInScreen(java.lang.String,io.cucumber.datatable.DataTable)
+[2026-11-29T14:50:30.063Z]   And user loads "login" test data                               # loadTestData(java.lang.String,io.cucumber.datatable.DataTable)
 [2026-11-29T14:50:30.063Z]     | valid username |
 [2026-11-29T14:50:30.063Z]     | valid password |
 [2026-11-29T14:50:30.063Z]     | valid date     |
@@ -385,7 +385,7 @@ Running on Jenkins in C:\Users\ASUS\.jenkins\workspace\TUI-Mobile-Automation
 [2026-11-29T14:50:59.467Z] 2026-11-29 20:20:59.156 [TestNG-PoolService-1] DEBUG TestDataReader - Test data record selected successfully
 [2026-11-29T14:50:59.467Z] 2026-11-29 20:20:59.157 [TestNG-PoolService-1] DEBUG ScenarioContext - Test data stored in scenario context
 [2026-11-29T14:50:59.467Z] 2026-11-29 20:20:59.157 [TestNG-PoolService-1] INFO  TestDataSteps - Test data loaded successfully for source: login
-[2026-11-29T14:50:59.467Z]   And user loads "login" test data                                   # com.ui.automation.stepdefinitions.TestDataSteps.userIsInScreen(java.lang.String,io.cucumber.datatable.DataTable)
+[2026-11-29T14:50:59.467Z]   And user loads "login" test data                                   # loadTestData(java.lang.String,io.cucumber.datatable.DataTable)
 [2026-11-29T14:50:59.467Z]     | valid username |
 [2026-11-29T14:50:59.467Z]     | valid password |
 [2026-11-29T14:50:59.467Z]     | valid date     |
@@ -527,7 +527,7 @@ Running on Jenkins in C:\Users\ASUS\.jenkins\workspace\TUI-Mobile-Automation
 [2026-11-29T14:51:32.128Z] 2026-11-29 20:21:31.895 [TestNG-PoolService-1] DEBUG TestDataReader - Test data record selected successfully
 [2026-11-29T14:51:32.128Z] 2026-11-29 20:21:31.895 [TestNG-PoolService-1] DEBUG ScenarioContext - Test data stored in scenario context
 [2026-11-29T14:51:32.128Z] 2026-11-29 20:21:31.896 [TestNG-PoolService-1] INFO  TestDataSteps - Test data loaded successfully for source: login
-[2026-11-29T14:51:32.128Z]   And user loads "login" test data                                             # com.ui.automation.stepdefinitions.TestDataSteps.userIsInScreen(java.lang.String,io.cucumber.datatable.DataTable)
+[2026-11-29T14:51:32.128Z]   And user loads "login" test data                                             # loadTestData(java.lang.String,io.cucumber.datatable.DataTable)
 [2026-11-29T14:51:32.128Z]     | valid username |
 [2026-11-29T14:51:32.128Z]     | valid password |
 [2026-11-29T14:51:32.128Z]     | valid date     |
@@ -654,7 +654,7 @@ Running on Jenkins in C:\Users\ASUS\.jenkins\workspace\TUI-Mobile-Automation
 [2026-11-29T14:51:56.639Z] 2026-11-29 20:21:56.502 [TestNG-PoolService-1] DEBUG TestDataReader - Test data record selected successfully
 [2026-11-29T14:51:56.639Z] 2026-11-29 20:21:56.502 [TestNG-PoolService-1] DEBUG ScenarioContext - Test data stored in scenario context
 [2026-11-29T14:51:56.639Z] 2026-11-29 20:21:56.502 [TestNG-PoolService-1] INFO  TestDataSteps - Test data loaded successfully for source: login
-[2026-11-29T14:51:56.639Z]   And user loads "login" test data                                   # com.ui.automation.stepdefinitions.TestDataSteps.userIsInScreen(java.lang.String,io.cucumber.datatable.DataTable)
+[2026-11-29T14:51:56.639Z]   And user loads "login" test data                                   # loadTestData(java.lang.String,io.cucumber.datatable.DataTable)
 [2026-11-29T14:51:56.639Z]     | empty username |
 [2026-11-29T14:51:56.639Z]     | empty password |
 [2026-11-29T14:51:56.639Z]     | empty date     |
