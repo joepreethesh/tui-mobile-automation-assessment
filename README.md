@@ -5,7 +5,7 @@ This project is created to automate the TUI Challenge Android application using 
 The framework follows the Page Object Model (POM) design, where element locators and page actions are maintained in the respective page classes.
 Test data is maintained in separate JSON files so that input values and expected results can be updated without changing the test scripts.
 The project contains five automated test scenarios covering Login and Home screen functionality.
-The framework also supports device selection, parallel Android execution, retry handling, logging, screenshot capture and execution through Jenkins.
+The framework supports device selection, parallel Android execution, retry handling, logging, screenshot capture and Jenkins execution. Common framework components are designed for reuse across applications. Android and iOS driver initialization and local parallel device allocation are implemented, but only Android execution has been validated.
 
 ## 2. Tools and Technologies
 
@@ -34,9 +34,9 @@ Before running the tests, make sure the following are installed:
 6. Appium UiAutomator2 driver
 7. Android emulator or real Android device
 8. Git
-Make sure JAVA_HOME and ANDROID_HOME are configured correctly.
-Add the Java, Maven and Android SDK platform-tools directories to the system PATH as required.
-Check the installations using the following commands:
+   Make sure JAVA_HOME and ANDROID_HOME are configured correctly.
+   Add the Java, Maven and Android SDK platform-tools directories to the system PATH as required.
+   Check the installations using the following commands:
 
 ```bash
 java -version
@@ -164,6 +164,15 @@ app.package=com.tui.qa.challenge
 app.activity=com.tui.qa.challenge.MainActivity
 android.system.port=8200
 
+ios.device.name=
+ios.platform.version=
+ios.automation.name=XCUITest
+ios.app.path=
+ios.bundle.id=
+ios.wda.local.port=8100
+ios.mjpeg.server.port=9100
+ios.derived.data.path=target/wda
+
 app.noReset=false
 app.fullReset=false
 
@@ -199,6 +208,14 @@ cloud.app.id=
 | app.package | Android application package                     |
 | app.activity | Android launch activity                         |
 | android.system.port | System port used by UiAutomator2                |
+| ios.device.name | iOS device name |
+| ios.platform.version | iOS platform version |
+| ios.automation.name | iOS automation driver |
+| ios.app.path | Path to compatible iOS application |
+| ios.bundle.id | Installed iOS application bundle ID |
+| ios.wda.local.port | Base WebDriverAgent local port |
+| ios.mjpeg.server.port | Base iOS MJPEG server port |
+| ios.derived.data.path | Base directory for parallel WDA derived data |
 | app.noReset | Controls application reset behaviour            |
 | app.fullReset | Controls full application reset                 |
 | appium.server.url | Local Appium server URL                         |
@@ -213,7 +230,7 @@ cloud.app.id=
 | cloud.url | Cloud Appium server URL                         |
 | cloud.app.id | Application identifier on the cloud platform    |
 
-The configuration values can be overridden using Maven system properties.
+Non-blank Maven system properties override configuration file values. Boolean and integer settings are validated when read. Device UDIDs are left blank in the repository and supplied for the execution environment.
 
 For example:
 ```bash
@@ -253,57 +270,73 @@ Close any active Appium Inspector session before starting the automation executi
 ## 9. Run the Tests
 Open a terminal in the project folder.
 
-### 10.1 Execute All Scenarios
+### 9.1 Execute All Scenarios
 ```bash
 mvn clean test
 ```
 This executes all five scenarios using the configuration file values.
 
-### 10.2 Execute on a Specific Device
+### 9.2 Execute on a Specific Device
 
 ```bash
 mvn clean test "-Ddevice.udid=DEVICE_ID"
 ```
 Replace DEVICE_ID with the actual device UDID.
 
-### 10.3 Execute Using Command-Line Configuration
+### 9.3 Execute Using Command-Line Configuration
 ```bash
 mvn clean test "-Dplatform.name=Android" "-Dexecution.target=local" "-Dparallel.enabled=true" "-Dthread.count=2" "-Ddevice.udids=DEVICE_ID_1,DEVICE_ID_2"
 ```
-This command executes the scenarios sequentially on the selected Android device.
+This command executes scenarios in parallel across two configured Android devices.
 The configuration file does not need to be modified for each execution.
 
-## 11. Run Tests Using Cucumber Tags
-Cucumber tags are used to execute selected scenarios.
+## 10. Run Tests Using Cucumber Tags
+Cucumber tags are used to execute selected scenarios. Replace DEVICE_ID with the connected device UDID.
+
 Run only smoke tests:
 ```bash
-mvn clean test "-Ddevice.udid=DEVICE_ID" "-Dcucumber.filter.tags=@login"
+mvn clean test "-Ddevice.udid=DEVICE_ID" "-Dcucumber.filter.tags=@smoke"
 ```
 
 Run only Login tests:
 ```bash
-mvn clean test "-Dcucumber.filter.tags=@login"
-```
-
-Run Login tests on a specific device:
-```bash
 mvn clean test "-Ddevice.udid=DEVICE_ID" "-Dcucumber.filter.tags=@login"
 ```
 
-Multiple tags can also be combined:
+Run Home tests:
 ```bash
-mvn clean test "-Dcucumber.filter.tags=@smoke and @login"
+mvn clean test "-Ddevice.udid=DEVICE_ID" "-Dcucumber.filter.tags=@home"
 ```
-The tags should match the tags defined in the feature files.
 
-## 12. Parallel Execution
-The framework supports parallel scenario execution on multiple local Android devices.
+Run combined tag expressions:
+```bash
+mvn clean test "-Ddevice.udid=DEVICE_ID" "-Dcucumber.filter.tags=@smoke and @login"
+mvn clean test "-Ddevice.udid=DEVICE_ID" "-Dcucumber.filter.tags=@smoke and @home"
+mvn clean test "-Ddevice.udid=DEVICE_ID" "-Dcucumber.filter.tags=@regression and not @smoke"
+```
+
+| Tag expression | Expected scenarios |
+|---|---:|
+| `@smoke` | 2 |
+| `@regression` | 5 |
+| `@login` | 3 |
+| `@home` | 2 |
+| `@negative` | 1 |
+| `@ui` | 1 |
+| `@smoke and @login` | 1 |
+| `@smoke and @home` | 1 |
+| `@regression and not @smoke` | 3 |
+
+Use `-Dretry.count=0` to verify first-attempt results without retries.
+
+## 11. Parallel Execution
+The framework supports parallel scenario execution on multiple local Android devices. Local iOS device allocation is also implemented but has not been runtime tested. Each Maven execution selects one platform.
 Parallel execution is managed using TestNG, ThreadLocal and DeviceManager.
 Each execution thread gets its own Appium driver instance.
 DeviceManager assigns an available device and a separate UiAutomator2 system port to each scenario.
-Once the scenario is completed, the driver is closed and the device is returned to the available device pool.
+After successful driver cleanup, the device is returned to the available pool. For iOS, the implementation assigns separate WDA and MJPEG ports and a device-specific derived data path.
 
-### 12.1 Parallel Execution Setup
+### 11.1 Parallel Execution Setup
 
 1. Connect two or more Android devices or emulators.
 2. Verify that all required devices are online using adb devices.
@@ -318,17 +351,20 @@ Replace the device IDs with the actual connected device UDIDs.
 Parallel execution was tested using one real Android device and one Android emulator.
 The devices were assigned separate system ports, starting from 8200.
 
-### 12.2 Parallel Execution Rules
+### 11.2 Parallel Execution Rules
 - Thread count must be at least one.
 - Parallel execution must be enabled when using more than one thread.
 - Device UDIDs must be provided for parallel execution.
 - Duplicate or empty device UDIDs are not allowed.
 - Thread count must not exceed the number of configured devices.
-- Each active scenario uses a separate device and system port.
-The current implementation distributes scenarios across the available devices.
-Parallel device allocation has been implemented and tested for local Android execution.
+- Each active scenario uses a separate device and platform-specific ports.
+- Configured port ranges must be valid; iOS WDA and MJPEG ranges must not overlap.
+- Ensure the assigned ports are free on the Appium host.
+- Cloud parallel execution is not supported by the current Jenkins pipeline.
+  The current implementation distributes scenarios across the available devices.
+  Parallel device allocation has been implemented and tested for local Android execution.
 
-## 13. Automated Test Scenarios
+## 12. Automated Test Scenarios
 The framework contains the following five scenarios:
 
 1. Verify successful login with valid credentials.
@@ -343,21 +379,20 @@ Empty login validation checks whether the correct error messages are displayed.
 Login screen validation checks whether the required UI elements are available.
 Home screen validation checks tab navigation, selected tab state and content availability.
 The background and resume scenario checks whether the application returns to the Home screen after being moved to the background.
-The Home screen scenarios use valid login test data to complete the required login before performing Home screen actions.
+The Home feature contains two scenarios and a Background that launches the app, loads valid login data and logs in before each Home scenario. Background is setup, not an additional scenario. The Login feature contains three scenarios, giving exactly five scenarios in total. Successful login also verifies the selected All tab and visible content cards. The successful login and Home tabs scenarios are tagged @smoke; all five are tagged @regression.
 
-## 14. Framework Structure
+## 13. Framework Structure
 
 The project is divided into the following main components:
-- **DriverManager:** Initializes and closes the Appium driver based on the selected platform and execution target.
+- **AppiumDriverManager:** Initializes and closes the Appium driver based on the selected platform and execution target.
 - **AppiumCapability:** Maintains common Android and iOS capability settings.
-- **DeviceManager:** Manages device allocation and system ports during parallel Android execution.
+- **DeviceManager:** Manages local device allocation and platform-specific ports during parallel execution.
 - **Pages:** Contains element locators and page actions for the Login and Home screens.
 - **BasePage:** Contains common actions such as clicking, entering text, retrieving text and waiting for elements.
 - **Step Definitions:** Connects Cucumber steps with the respective page methods.
 - **Hooks:** Handles driver setup, cleanup, scenario logging and screenshot capture.
 - **Features:** Contains test scenarios written in Gherkin.
 - **TestDataReader:** Reads JSON test data based on the requested criteria.
-- **CriteriaValidator:** Validates the criteria used for test data selection.
 - **ScenarioContext:** Stores test data required during the current scenario.
 - **ConfigReader:** Reads configuration properties and command-line overrides.
 - **RetryAnalyzer:** Handles retry attempts for failed scenarios.
@@ -365,9 +400,11 @@ The project is divided into the following main components:
 - **Jenkinsfile:** Contains the CI pipeline configuration.
 
 The driver is managed using ThreadLocal to maintain separate driver instances for different execution threads.
-Each scenario gets its own driver session. The driver is closed after scenario execution, including when a scenario fails.
+Each scenario gets its own driver session. Cleanup is attempted after scenario execution, including when a scenario fails.
 
-## 15. Element Identification and Waits
+Reusable components include driver management, configuration, device allocation, BasePage, test data loading, hooks, retry handling and reporting. Page objects, locators, business-specific steps, feature files and test data must be adapted for each application. The current Login and Home pages use Android locators.
+
+## 14. Element Identification and Waits
 
 Appium Inspector was used to inspect the application elements and identify suitable locators.
 Resource IDs and accessibility IDs are used wherever available.
@@ -375,7 +412,7 @@ XPath is used where a suitable direct locator is not available.
 The date input field is identified within the date picker dialog instead of using an element instance number.
 The Home screen content cards are identified using a resource ID pattern because the card IDs contain different index values.
 The framework uses explicit waits for element visibility, clickability, focus and selection.
-Fixed sleep statements are avoided for element synchronization.
+Fixed sleep statements are avoided for element synchronization. The date picker text-mode button uses a targeted single retry when a stale element reference occurs. This is a defensive measure, not proof that the original intermittent failure has been eliminated. BasePage uses Android mobile: type after waiting for focus, and sendKeys for iOS. Background execution uses InteractsWithApps rather than an Android-only driver cast. The iOS paths remain unverified.
 The application background duration used in the background and resume scenario is part of the functionality being tested.
 Appium Inspector screenshots are available under:
 
@@ -384,39 +421,42 @@ execution-evidence/appium-inspector/
 ```
 These screenshots show the application elements, element hierarchy and locator details.
 
-## 16. Test Data
-
-Test data is maintained separately from the automation code.
-
-The main files are:
+## 15. Test Data
+Test inputs and expected results are maintained separately from automation code in:
 ```text
 src/test/resources/testdata/login.json
-src/test/resources/criteria/criteria.json
 ```
 
-The login.json file contains the input values and expected results for valid and empty login scenarios.
-The criteria.json file contains the supported test data criteria.
-The test data is selected based on the criteria provided in the Cucumber feature files.
-The requested criteria are validated before selecting the test data.
-The framework checks that exactly one matching test data record is available.
-If no matching record or multiple matching records are found, execution fails with an appropriate error.
-ScenarioContext is used to share the selected test data between step definitions within the same scenario.
-This helps in reusing the same test steps with different input values.
+Example feature step:
+```gherkin
+And user loads "login" test data
+  | valid username |
+  | valid password |
+  | valid date     |
+```
 
-## 17. Assertion
+TestDataSteps passes the source name and criteria to TestDataReader. The reader loads the corresponding JSON file and compares the requested criteria directly with each record's criteria array. Matching is exact, case-insensitive and independent of order, after trimming whitespace.
+
+The reader rejects invalid source names, missing files, invalid JSON structure, empty or duplicate criteria and non-textual JSON criteria. Exactly one matching record is required. Zero or multiple matches cause execution to fail with an appropriate error.
+
+The selected record is copied and stored in ScenarioContext, which is shared by step definitions within the same scenario through Cucumber dependency injection. Empty string input values are supported for negative testing.
+
+There is no separate criteria registry. To introduce new criteria, update the relevant feature step and test data record. New business actions or assertions may still require code changes. Criteria are not independently checked against a predefined vocabulary.
+
+## 16. Assertions
 Assertions are used to verify the expected application behaviour.
 The framework validates:
 - Required Login screen elements.
-- Successful navigation to the Home screen.
+- Successful navigation to the Home screen, selected All tab and visible content cards.
 - Validation messages for empty login fields.
 - Expected screen based on the test data.
 - Selected state of the Home screen tabs.
 - Availability of content under each tab.
 - Home screen availability after suspending and resuming the application.
-The expected login screen and validation messages are maintained in the JSON test data.
-Validation messages are checked against the expected text instead of checking only whether the error elements are displayed.
+  The expected login screen and validation messages are maintained in the JSON test data.
+  Validation messages are checked against the expected text instead of checking only whether the error elements are displayed.
 
-## 18. Retry Mechanism
+## 17. Retry Mechanism
 The framework uses TestNG RetryAnalyzer to retry failed scenarios.
 The retry count is maintained in the configuration file:
 
@@ -437,10 +477,10 @@ mvn clean test "-Dretry.count=0"
 
 Each retry starts a new scenario attempt with a new driver session.
 Retry details are recorded in the execution logs.
-The retry mechanism was tested by intentionally failing a scenario and checking whether the scenario was executed again.
+The retry mechanism identifies the Cucumber scenario by finding the PickleWrapper in the TestNG parameters rather than assuming a fixed parameter index. It was tested separately by intentionally failing a scenario and checking whether another attempt was made. Intentional failure results are diagnostic evidence, not acceptance results. For clean acceptance runs, use retry.count=0 and verify five tests with zero failures, errors and skips.
 The temporary changes used for failure testing are not part of the final automation scripts.
 
-## 19. Logging
+## 18. Logging
 Log4j2 is used for framework logging.
 Logs are displayed in the terminal and saved to the following file:
 
@@ -466,7 +506,7 @@ The framework avoids explicitly logging login credentials.
 Appium server logs are collected separately because they contain driver-level communication and session information.
 Execution logs should be reviewed for sensitive information before sharing them.
 
-## 20. Screenshot Capture
+## 19. Screenshot Capture
 
 Screenshots are captured after scenario execution and before closing the Appium driver.
 Screenshot capture is controlled using the following configuration properties:
@@ -490,7 +530,7 @@ target/screenshots/failure/
 Unique filenames are generated to avoid overwriting screenshots during parallel execution or retries.
 The screenshots show the final application state of each scenario attempt.
 
-## 21. Test Reports
+## 20. Test Reports
 
 After executing the tests, the Cucumber HTML report is generated at:
 ```text
@@ -519,15 +559,15 @@ target/screenshots/
 
 The HTML report can be opened in a web browser.
 Screenshots are attached to the respective scenarios based on the screenshot configuration.
-Public Cucumber report publishing is disabled. The execution reports are generated locally.
+Execution reports are generated locally.
 The target directory contains generated execution files. Running mvn clean removes the previous target directory.
 Required execution evidence should be copied before starting another clean execution.
 
-## 22. Jenkins CI Pipeline
+## 21. Jenkins CI Pipeline
 The project contains a Jenkinsfile for executing the automation scripts through Jenkins.
-The pipeline supports parameter-based execution, environment checks, sequential execution, parallel Android execution and report archiving.
+The pipeline supports parameter-based execution, environment checks, sequential execution, local parallel device allocation and report archiving. Android sequential and parallel execution have been tested. iOS and cloud paths have not been validated. The current pipeline selects one platform per build; simultaneous Android and iOS stages are a proposed extension described in DECISIONS.md.
 
-### 22.1 Jenkins Setup
+### 21.1 Jenkins Setup
 Install Jenkins and make sure the following plugins are available:
 
 - Pipeline
@@ -538,7 +578,7 @@ Install Jenkins and make sure the following plugins are available:
 Make sure Java, Maven, Git, Appium and Android SDK are available on the Jenkins execution machine.
 For local Android execution, the required devices and Appium server should be available on the same machine used for execution.
 
-### 22.2 Create a Jenkins Pipeline
+### 21.2 Create a Jenkins Pipeline
 
 1. Open Jenkins.
 2. Select New Item.
@@ -559,7 +599,7 @@ https://github.com/joepreethesh/tui-mobile-automation-assessment.git
 
 Run the pipeline once to load the build parameters if required.
 
-### 22.3 Jenkins Build Parameters
+### 21.3 Jenkins Build Parameters
 
 | Parameter | Description                                         |
 |---|-----------------------------------------------------|
@@ -572,7 +612,7 @@ Run the pipeline once to load the build parameters if required.
 | DEVICE_UDIDS | Device UDIDs for parallel execution                 |
 | RETRY_COUNT | Number of retry attempts                            |
 
-### 22.4 Sequential Execution
+### 21.4 Sequential Execution
 
 Example parameter values:
 
@@ -584,12 +624,12 @@ PARALLEL_ENABLED = false
 THREAD_COUNT = 1
 DEVICE_UDID = DEVICE_ID
 DEVICE_UDIDS =
-RETRY_COUNT = 1
+RETRY_COUNT = 0
 ```
 
-Leave TEST_TAGS empty to execute all scenarios.
+Leave TEST_TAGS empty to execute all scenarios. The examples use RETRY_COUNT = 0 for first-attempt acceptance testing; set it to 1 to allow one retry.
 
-### 22.5 Parallel Execution
+### 21.5 Parallel Execution
 
 Example parameter values:
 
@@ -601,13 +641,13 @@ PARALLEL_ENABLED = true
 THREAD_COUNT = 2
 DEVICE_UDID =
 DEVICE_UDIDS = DEVICE_ID_1,DEVICE_ID_2
-RETRY_COUNT = 1
+RETRY_COUNT = 0
 ```
 
 Replace the device IDs with the actual connected device UDIDs.
 Start the Appium server before triggering a local Android build.
 
-### 22.6 Pipeline Stages
+### 21.6 Pipeline Stages
 
 The Jenkins pipeline contains the following stages:
 1. Checkout
@@ -622,7 +662,7 @@ The Environment Validation stage checks the local device information and Appium 
 The Build stage compiles the project.
 The Test Execution stage runs the scenarios using the selected parameters.
 
-### 22.7 Jenkins Reports and Artifacts
+### 21.7 Jenkins Reports and Artifacts
 The pipeline is configured to archive:
 - Cucumber HTML report.
 - Cucumber JSON report.
@@ -636,7 +676,7 @@ During local Jenkins testing, the published Cucumber report did not render corre
 The downloaded HTML report can be opened separately in a browser.
 The Jenkins pipeline has been tested using sequential and parallel local Android execution.
 
-## 23. Execution Evidence
+## 22. Execution Evidence
 
 The execution-evidence folder contains evidence collected during framework development and testing.
 The evidence includes:
@@ -651,14 +691,14 @@ The evidence includes:
 | jenkins-sequential | Jenkins sequential execution evidence |
 | jenkins-parallel | Jenkins parallel execution evidence |
 
-The successful execution evidence shows the normal execution of the automated scenarios.
+The successful execution evidence is intended to show normal execution of the automated scenarios. Historical evidence may reflect earlier revisions. Final acceptance evidence should be collected from the updated revision with retries disabled and five tests passing without failures, errors or skips.
 The failure-handling evidence was collected by temporarily changing a locator to intentionally fail the empty login validation scenario.
-This was done to verify failure handling, retry execution, screenshot capture, logging and driver cleanup.
+This was done to verify failure handling, retry execution, screenshot capture, logging and driver cleanup. This diagnostic run is not evidence that the acceptance suite passed.
 The original locator is used in the final automation scripts.
 The parallel execution evidence shows scenario execution using multiple Android devices with separate driver sessions and system ports.
 The Jenkins evidence contains build results, execution reports, logs and screenshots collected during CI execution.
 
-## 24. iOS and Cloud Execution
+## 23. iOS and Cloud Execution
 The framework contains separate driver initialization methods for Android and iOS.
 The execution target can be selected using:
 
@@ -671,7 +711,7 @@ or:
 execution.target=cloud
 ```
 
-### 24.1 iOS Execution
+### 23.1 iOS Execution
 
 The following configuration properties are available for iOS:
 
@@ -682,6 +722,8 @@ ios.automation.name=XCUITest
 ios.app.path=
 ios.bundle.id=
 ios.wda.local.port=8100
+ios.mjpeg.server.port=9100
+ios.derived.data.path=target/wda
 ```
 
 Local iOS execution requires:
@@ -693,17 +735,17 @@ Local iOS execution requires:
 - iOS application file or installed application bundle ID
 - iOS element locators
 
-The XCUITest driver can be installed on a compatible machine using:
+Install an XCUITest driver version compatible with the installed Appium and Xcode versions. Replace the placeholder below with that version:
 
 ```bash
-appium driver install xcuitest
+appium driver install xcuitest@<compatible-version>
 ```
 
-The framework contains iOS driver initialization and capability configuration.
+The framework contains iOS driver initialization, capability configuration and local parallel device allocation. Parallel iOS sessions use separate WDA local ports, MJPEG ports and derived data paths. These paths have been implemented but not runtime tested.
 However, the supplied application is an Android APK, and the current page objects contain Android locators.
 iOS execution has not been tested because an iOS application and macOS execution environment were not available.
 
-### 24.2 Cloud Execution
+### 23.2 Cloud Execution
 
 The following configuration properties are available for cloud execution:
 ```properties
@@ -712,10 +754,10 @@ cloud.app.id=
 ```
 Cloud execution requires a valid cloud Appium server URL, uploaded application identifier and any additional capabilities required by the cloud provider.
 The framework contains driver initialization for cloud execution.
-Cloud execution has not been tested because a cloud device provider and its configuration were not available.
+Cloud execution has not been tested because cloud testing access and provider configuration were unavailable. A compatible iOS build is also required for iOS cloud execution.
 Provider-specific capabilities and secure credential handling need to be configured before using a cloud device provider.
 
-## 25. Current Scope and Limitations
+## 24. Current Scope and Limitations
 
 The current implementation has been tested for:
 - Local Android execution on a real device.
@@ -731,6 +773,6 @@ The current implementation has been tested for:
 The framework contains common driver initialization and configuration for Android, iOS and cloud execution.
 However, the current test scenarios and page locators are specific to the supplied TUI Challenge Android application.
 iOS and cloud execution have not been verified.
-Simultaneous Android and iOS execution is not currently implemented.
+Simultaneous Android and iOS execution is not currently implemented. The proposed CI approach uses separate platform-specific Jenkins stages, agents, workspaces and Maven executions. Local iOS parallel allocation is implemented but unverified.
 To support additional applications, the application-specific page objects, locators, test data and capabilities need to be added or updated.
 Further improvements and design decisions are documented in DECISIONS.md.
